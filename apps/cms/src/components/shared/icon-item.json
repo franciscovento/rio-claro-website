@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_shared_icon_items",
+  "info": {
+    "displayName": "Icon item",
+    "description": "Maps to the Icon / IconRow components.",
+    "icon": "layer"
+  },
+  "attributes": {
+    "name": {
+      "type": "enumeration",
+      "enum": [
+        "territorio",
+        "progreso",
+        "sostenibilidad",
+        "comunidades",
+        "infraestructura",
+        "trayectoria",
+        "continua",
+        "activa",
+        "tecnica",
+        "expansiva"
+      ],
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,163 @@
+.header {
+  position: relative;
+  z-index: 20;
+  min-height: var(--rc-header-height);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0 0 auto 0;
+  background: linear-gradient(
+    180deg,
+    rgba(23, 23, 23, 0.35),
+    transparent 100%
+  );
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--rc-space-5);
+  min-height: var(--rc-header-height);
+}
+
+.brand {
+  text-decoration: none;
+  justify-self: start;
+}
+
+.nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.35rem;
+}
+
+.link {
+  font-family: var(--rc-font-body);
+  font-size: 0.92rem;
+  text-decoration: none;
+  opacity: 0.86;
+}
+
+.link:hover,
+.active {
+  opacity: 1;
+}
+
+.dark .link {
+  color: var(--rc-azul);
+}
+
+.light .link {
+  color: var(--rc-blanco);
+}
+
+.cta {
+  justify-self: end;
+}
+
+.menuButton {
+  display: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.menuLabel {
+  font-family: var(--rc-font-data);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.burger,
+.burger::before,
+.burger::after {
+  display: block;
+  width: 1.15rem;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.burger {
+  position: relative;
+}
+
+.burger::before,
+.burger::after {
+  content: "";
+  position: absolute;
+}
+
+.burger::before {
+  top: -5px;
+}
+
+.burger::after {
+  top: 5px;
+}
+
+.mobile {
+  display: none;
+}
+
+.dark {
+  color: var(--rc-azul);
+}
+
+.light {
+  color: var(--rc-blanco);
+}
+
+@media (max-width: 900px) {
+  .bar {
+    grid-template-columns: auto auto;
+  }
+
+  .nav,
+  .cta {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+    justify-self: end;
+  }
+
+  .mobile {
+    display: grid;
+    gap: var(--rc-space-4);
+    padding: 0 var(--rc-gutter) var(--rc-space-6);
+  }
+
+  .mobile[hidden] {
+    display: none;
+  }
+
+  .mobileLink {
+    display: block;
+    padding: 0.7rem 0;
+    font-family: var(--rc-font-display);
+    font-size: 1.7rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid var(--rc-line);
+  }
+
+  .light .mobileLink {
+    border-bottom-color: var(--rc-line-on-dark);
+  }
+
+  .open {
+    background: var(--rc-azul);
+    color: var(--rc-blanco);
+  }
+
+  .open.dark {
+    color: var(--rc-blanco);
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_sections_rich_texts",
+  "info": {
+    "displayName": "Rich text",
+    "description": "Heading + body. Maps to Heading + Text inside a Section.",
+    "icon": "quote"
+  },
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "accentTitle": {
+      "type": "string"
+    },
+    "body": {
+      "type": "blocks"
+    },
+    "tone": {
+      "type": "enumeration",
+      "enum": ["light", "navy", "warm", "grafito"],
+      "default": "light"
+    }
+  }
+}

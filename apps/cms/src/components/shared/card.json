@@ -1,0 +1,50 @@
+{
+  "collectionName": "components_shared_cards",
+  "info": {
+    "displayName": "Card",
+    "description": "Maps to the Card component.",
+    "icon": "landscape"
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "href": {
+      "type": "string"
+    },
+    "variant": {
+      "type": "enumeration",
+      "enum": ["photo", "overlay", "icon", "content"],
+      "default": "photo"
+    },
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "territorio",
+        "progreso",
+        "sostenibilidad",
+        "comunidades",
+        "infraestructura",
+        "trayectoria",
+        "continua",
+        "activa",
+        "tecnica",
+        "expansiva"
+      ]
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "overlay": {
+      "type": "enumeration",
+      "enum": ["none", "trajectories", "diagonal", "scrim"],
+      "default": "none"
+    }
+  }
+}

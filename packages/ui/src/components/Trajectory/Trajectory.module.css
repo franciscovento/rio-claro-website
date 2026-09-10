@@ -1,0 +1,57 @@
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: var(--rc-traj-opacity, 1);
+}
+
+.flow,
+.pattern {
+  overflow: visible;
+}
+
+.strokeGrafito,
+.strokeNaranjo,
+.strokeLima {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 2.4;
+}
+
+.strokeGrafito {
+  stroke: var(--rc-grafito);
+}
+
+.strokeNaranjo {
+  stroke: var(--rc-naranjo);
+}
+
+.strokeLima {
+  stroke: var(--rc-lima);
+}
+
+.diagonal {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  opacity: var(--rc-traj-opacity, 1);
+}
+
+.barNaranjo,
+.barLima {
+  position: absolute;
+  inset: -20% -10%;
+  transform: rotate(-28deg);
+}
+
+.barNaranjo {
+  background: var(--rc-naranjo);
+  clip-path: polygon(18% 0, 48% 0, 78% 100%, 48% 100%);
+}
+
+.barLima {
+  background: var(--rc-lima);
+  clip-path: polygon(38% 0, 62% 0, 98% 100%, 74% 100%);
+}

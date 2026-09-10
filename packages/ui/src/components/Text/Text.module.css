@@ -1,0 +1,66 @@
+.text {
+  margin: 0;
+}
+
+.body {
+  font-family: var(--rc-font-body);
+  font-size: var(--rc-size-body);
+  line-height: var(--rc-leading-body);
+  color: var(--rc-grafito);
+}
+
+.lead {
+  font-family: var(--rc-font-body);
+  font-size: var(--rc-size-lead);
+  line-height: 1.45;
+  color: var(--rc-azul);
+  max-width: 38rem;
+}
+
+.kicker {
+  font-family: var(--rc-font-data);
+  font-size: var(--rc-size-kicker);
+  font-weight: var(--rc-weight-medium);
+  letter-spacing: var(--rc-tracking-kicker);
+  text-transform: uppercase;
+  color: var(--rc-ink-muted);
+}
+
+.caption {
+  font-family: var(--rc-font-data);
+  font-size: var(--rc-size-caption);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rc-ink-muted);
+}
+
+.data {
+  font-family: var(--rc-font-data);
+  font-size: 0.95rem;
+  font-weight: var(--rc-weight-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rc-azul);
+}
+
+.muted {
+  font-family: var(--rc-font-body);
+  font-size: var(--rc-size-body);
+  color: var(--rc-ink-muted);
+}
+
+.grafito {
+  color: var(--rc-grafito);
+}
+
+.blanco {
+  color: var(--rc-blanco);
+}
+
+.azul {
+  color: var(--rc-azul);
+}
+
+.naranjo {
+  color: var(--rc-naranjo);
+}

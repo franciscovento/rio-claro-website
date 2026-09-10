@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_sections_icon_rows",
+  "info": {
+    "displayName": "Icon row",
+    "description": "Maps to the IconRow component.",
+    "icon": "apps"
+  },
+  "attributes": {
+    "tone": {
+      "type": "enumeration",
+      "enum": ["light", "dark"],
+      "default": "dark"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.icon-item"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+/**
+ * Río Claro Ruta 2 — design tokens
+ * Source: Dirección creativa Ruta 2 (Marlis), COLOR + TIPOGRAFÍA boards.
+ *
+ * Licensed brand faces (Nitti Grotesk Condensed, Neue Haas Grotesk) are
+ * represented by web-licensed stand-ins until the production licenses are
+ * installed. Swap the --font-* stacks when those files are available.
+ */
+:root {
+  /* Color — paleta corporativa */
+  --rc-naranjo: #f05a28;
+  --rc-naranjo-hover: #d64c1f;
+  --rc-azul: #172a3a;
+  --rc-lima: #8cc63f;
+  --rc-blanco: #f3f2ed;
+  --rc-grafito: #171717;
+
+  --rc-azul-soft: #243b4d;
+  --rc-ink-muted: #5b6a75;
+  --rc-line: rgba(23, 42, 58, 0.12);
+  --rc-line-on-dark: rgba(243, 242, 237, 0.18);
+  --rc-white: #ffffff;
+
+  /* Typography */
+  --rc-font-display: "Barlow Condensed", "Nitti Grotesk Condensed", "Arial Narrow",
+    sans-serif;
+  --rc-font-body: Inter, "Neue Haas Grotesk", "Helvetica Neue", Helvetica, Arial,
+    sans-serif;
+  --rc-font-data: "Space Grotesk", ui-monospace, sans-serif;
+
+  --rc-weight-light: 300;
+  --rc-weight-regular: 400;
+  --rc-weight-medium: 500;
+  --rc-weight-semibold: 600;
+  --rc-weight-bold: 700;
+  --rc-weight-black: 800;
+
+  --rc-size-kicker: 0.75rem;
+  --rc-size-caption: 0.8125rem;
+  --rc-size-body: 1.0625rem;
+  --rc-size-lead: 1.25rem;
+  --rc-size-h6: 1.125rem;
+  --rc-size-h5: 1.375rem;
+  --rc-size-h4: 1.75rem;
+  --rc-size-h3: 2.25rem;
+  --rc-size-h2: 3rem;
+  --rc-size-h1: 4.25rem;
+  --rc-size-display: 5.5rem;
+
+  --rc-leading-display: 0.92;
+  --rc-leading-heading: 1.05;
+  --rc-leading-body: 1.55;
+  --rc-tracking-display: -0.02em;
+  --rc-tracking-kicker: 0.14em;
+
+  /* Spacing — 4px base, with the generous digital mockup rhythm */
+  --rc-space-1: 0.25rem;
+  --rc-space-2: 0.5rem;
+  --rc-space-3: 0.75rem;
+  --rc-space-4: 1rem;
+  --rc-space-5: 1.5rem;
+  --rc-space-6: 2rem;
+  --rc-space-7: 3rem;
+  --rc-space-8: 4rem;
+  --rc-space-9: 6rem;
+  --rc-space-10: 8rem;
+
+  --rc-container: 72rem;
+  --rc-container-wide: 82rem;
+  --rc-gutter: clamp(1.25rem, 4vw, 3rem);
+
+  /* Shape / treatment */
+  --rc-radius-pill: 999px;
+  --rc-radius-card: 0;
+  --rc-shadow-soft: 0 24px 60px rgba(23, 23, 23, 0.18);
+  --rc-header-height: 4.75rem;
+  --rc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --rc-size-h1: 2.75rem;
+    --rc-size-h2: 2.125rem;
+    --rc-size-h3: 1.75rem;
+    --rc-size-display: 3.25rem;
+    --rc-header-height: 4.25rem;
+  }
+}

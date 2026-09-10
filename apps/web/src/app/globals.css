@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "@rio-claro/ui/styles.css";
+
+:root {
+  --rc-font-display: var(--font-display), "Barlow Condensed", sans-serif;
+  --rc-font-body: var(--font-body), Inter, "Helvetica Neue", sans-serif;
+  --rc-font-data: var(--font-data), "Space Grotesk", sans-serif;
+}

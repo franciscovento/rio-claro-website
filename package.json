@@ -1,0 +1,21 @@
+{
+  "name": "web-rio-claro",
+  "private": true,
+  "description": "Río Claro Ruta 2 — Next.js frontend, Strapi CMS, and Storybook component library.",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @rio-claro/web --filter @rio-claro/cms dev",
+    "dev:web": "pnpm --filter @rio-claro/web dev",
+    "dev:cms": "pnpm --filter @rio-claro/cms develop",
+    "dev:storybook": "pnpm --filter @rio-claro/ui storybook",
+    "build": "pnpm --filter @rio-claro/web --filter @rio-claro/cms --filter @rio-claro/ui build",
+    "build:web": "pnpm --filter @rio-claro/web build",
+    "build:cms": "pnpm --filter @rio-claro/cms build",
+    "build:storybook": "pnpm --filter @rio-claro/ui build-storybook",
+    "lint": "pnpm --filter @rio-claro/web lint"
+  },
+  "engines": {
+    "node": ">=24.21.0 <25",
+    "pnpm": ">=10"
+  },
+  "packageManager": "pnpm@12.3.4"
+}

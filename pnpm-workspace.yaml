@@ -1,0 +1,16 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Strapi publishes @strapi/* immediately; keep pnpm's supply-chain delay for everything else.
+minimumReleaseAgeExclude:
+  - "@strapi/*"
+
+# Native/postinstall scripts required by Next.js, Strapi, and Storybook.
+allowBuilds:
+  "@swc/core": true
+  better-sqlite3: true
+  core-js-pure: true
+  esbuild: true
+  sharp: true
+  unrs-resolver: true

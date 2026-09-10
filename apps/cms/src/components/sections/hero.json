@@ -1,0 +1,47 @@
+{
+  "collectionName": "components_sections_heroes",
+  "info": {
+    "displayName": "Hero",
+    "description": "Full-bleed hero. Maps to the Hero UI block.",
+    "icon": "picture"
+  },
+  "attributes": {
+    "kicker": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "accentTitle": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "showTrajectories": {
+      "type": "boolean",
+      "default": true
+    },
+    "iconItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.icon-item"
+    },
+    "size": {
+      "type": "enumeration",
+      "enum": ["full", "default"],
+      "default": "full"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_sections_media_blocks",
+  "info": {
+    "displayName": "Media block",
+    "description": "Maps to MediaImage, with optional trajectory overlays.",
+    "icon": "landscape"
+  },
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images"]
+    },
+    "alt": {
+      "type": "string"
+    },
+    "overlay": {
+      "type": "enumeration",
+      "enum": ["none", "trajectories", "diagonal", "scrim"],
+      "default": "none"
+    },
+    "aspect": {
+      "type": "enumeration",
+      "enum": ["wide", "photo", "square", "hero"],
+      "default": "wide"
+    },
+    "caption": {
+      "type": "string"
+    }
+  }
+}

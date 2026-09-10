@@ -1,0 +1,49 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+*.swp
+.cursor/
+
+# Node
+node_modules/
+.pnpm-store/
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Next.js
+apps/web/.next/
+apps/web/out/
+
+# Strapi
+apps/cms/.tmp/*
+!apps/cms/.tmp/.gitkeep
+apps/cms/.cache/
+apps/cms/dist/
+apps/cms/build/
+apps/cms/.strapi/
+apps/cms/.strapi-updater.json
+apps/cms/.strapi-cloud.json
+apps/cms/types/generated/
+apps/cms/public/uploads/*
+!apps/cms/public/uploads/.gitkeep
+
+# Storybook
+packages/ui/storybook-static/
+packages/ui/node_modules/
+
+# Local brand extraction (not source)
+.tmp-brand/
+Untitled/
+
+# Nested CLI lockfiles (root lockfile is the source of truth)
+apps/*/pnpm-lock.yaml
+packages/*/pnpm-lock.yaml

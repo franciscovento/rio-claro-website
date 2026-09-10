@@ -1,0 +1,56 @@
+.heading {
+  margin: 0;
+  font-family: var(--rc-font-display);
+  font-weight: var(--rc-weight-bold);
+  letter-spacing: var(--rc-tracking-display);
+  line-height: var(--rc-leading-display);
+  text-wrap: balance;
+}
+
+.display {
+  font-size: var(--rc-size-display);
+  font-weight: var(--rc-weight-black);
+}
+
+.h1 {
+  font-size: var(--rc-size-h1);
+  font-weight: var(--rc-weight-black);
+}
+
+.h2 {
+  font-size: var(--rc-size-h2);
+}
+
+.h3 {
+  font-size: var(--rc-size-h3);
+}
+
+.h4 {
+  font-size: var(--rc-size-h4);
+  font-weight: var(--rc-weight-semibold);
+}
+
+.h5 {
+  font-size: var(--rc-size-h5);
+  font-weight: var(--rc-weight-semibold);
+  font-family: var(--rc-font-body);
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+.grafito {
+  color: var(--rc-grafito);
+}
+
+.blanco {
+  color: var(--rc-blanco);
+}
+
+.azul {
+  color: var(--rc-azul);
+}
+
+.accent {
+  color: var(--rc-naranjo);
+  display: block;
+}

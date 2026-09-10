@@ -1,0 +1,41 @@
+.section {
+  position: relative;
+  padding-block: var(--rc-space-8);
+}
+
+.light {
+  background: var(--rc-blanco);
+  color: var(--rc-grafito);
+}
+
+.navy {
+  background: var(--rc-azul);
+  color: var(--rc-blanco);
+}
+
+.warm {
+  background: #e7e4db;
+  color: var(--rc-grafito);
+}
+
+.grafito {
+  background: var(--rc-grafito);
+  color: var(--rc-blanco);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding-block: var(--rc-space-7);
+  }
+}

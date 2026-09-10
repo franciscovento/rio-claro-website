@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_sections_card_grids",
+  "info": {
+    "displayName": "Card grid",
+    "description": "Repeatable cards. Maps to Card inside a Section.",
+    "icon": "grid"
+  },
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "tone": {
+      "type": "enumeration",
+      "enum": ["light", "navy", "warm", "grafito"],
+      "default": "light"
+    },
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.card"
+    }
+  }
+}

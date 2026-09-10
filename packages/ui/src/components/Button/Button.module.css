@@ -1,0 +1,73 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  border: 1px solid transparent;
+  border-radius: var(--rc-radius-pill);
+  font-family: var(--rc-font-data);
+  font-weight: var(--rc-weight-medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--rc-ease),
+    color 160ms var(--rc-ease),
+    border-color 160ms var(--rc-ease),
+    transform 160ms var(--rc-ease);
+}
+
+.button:hover {
+  transform: translateX(2px);
+}
+
+.sm {
+  padding: 0.55rem 1rem;
+  font-size: 0.7rem;
+}
+
+.md {
+  padding: 0.8rem 1.35rem;
+  font-size: 0.78rem;
+}
+
+.primary {
+  background: var(--rc-naranjo);
+  color: var(--rc-white);
+}
+
+.primary:hover {
+  background: var(--rc-naranjo-hover);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--rc-white);
+  border-color: var(--rc-white);
+}
+
+.secondary:hover {
+  background: var(--rc-white);
+  color: var(--rc-azul);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--rc-azul);
+  border-color: var(--rc-azul);
+}
+
+.ghost:hover {
+  background: var(--rc-azul);
+  color: var(--rc-blanco);
+}
+
+.inverse {
+  background: var(--rc-blanco);
+  color: var(--rc-azul);
+}
+
+.inverse:hover {
+  background: var(--rc-naranjo);
+  color: var(--rc-white);
+}

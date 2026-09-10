@@ -1,0 +1,32 @@
+.logo {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.primary {
+  font-family: var(--rc-font-display);
+  font-weight: var(--rc-weight-bold);
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.secondary {
+  font-family: var(--rc-font-data);
+  font-size: 0.62rem;
+  font-weight: var(--rc-weight-medium);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rc-naranjo);
+}
+
+.dark .primary {
+  color: var(--rc-azul);
+}
+
+.light .primary {
+  color: var(--rc-blanco);
+}
