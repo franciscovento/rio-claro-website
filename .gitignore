@@ -21,7 +21,9 @@ yarn-error.log*
 
 # Next.js
 apps/web/.next/
+apps/web/.next-preview/
 apps/web/out/
+preview/
 
 # Strapi
 apps/cms/.tmp/*
@@ -42,6 +44,7 @@ packages/ui/node_modules/
 
 # Local brand extraction (not source)
 .tmp-brand/
+.tmp-designs/
 Untitled/
 
 # Nested CLI lockfiles (root lockfile is the source of truth)

@@ -40,8 +40,45 @@
     },
     "size": {
       "type": "enumeration",
-      "enum": ["full", "default"],
-      "default": "full"
+      "enum": ["full", "default", "tall", "lead"],
+      "default": "default"
+    },
+    "layout": {
+      "type": "enumeration",
+      "enum": ["stage", "poster", "band", "frame", "portfolio", "billboard"]
+    },
+    "centerLine": {
+      "type": "string"
+    },
+    "placement": {
+      "type": "enumeration",
+      "enum": ["center", "end"],
+      "default": "center"
+    },
+    "align": {
+      "type": "enumeration",
+      "enum": ["start", "center"],
+      "default": "start"
+    },
+    "imageSrc": {
+      "type": "string"
+    },
+    "videoSrc": {
+      "type": "string"
+    },
+    "imageAlt": {
+      "type": "string"
+    },
+    "scrollTarget": {
+      "type": "string"
+    },
+    "anchor": {
+      "type": "string"
+    },
+    "secondaryCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
     }
   }
 }

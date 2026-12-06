@@ -12,6 +12,7 @@ type Story = StoryObj<typeof Hero>;
 
 export const TerritorioEnMovimiento: Story = {
   args: {
+    kicker: "Movimiento que construye futuro",
     title: "Territorio en",
     accentTitle: "movimiento",
     description:

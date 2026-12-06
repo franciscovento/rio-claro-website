@@ -16,7 +16,7 @@
     },
     "variant": {
       "type": "enumeration",
-      "enum": ["primary", "secondary", "ghost", "inverse"],
+      "enum": ["primary", "secondary", "ghost", "inverse", "navy", "lima", "link"],
       "default": "primary"
     }
   }

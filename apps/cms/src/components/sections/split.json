@@ -1,0 +1,46 @@
+{
+  "collectionName": "components_sections_splits",
+  "info": {
+    "displayName": "Split",
+    "description": "Text beside an image, with optional bullets and an aside card.",
+    "icon": "layout"
+  },
+  "attributes": {
+    "anchor": { "type": "string" },
+    "kicker": { "type": "string" },
+    "heading": { "type": "string" },
+    "body": { "type": "text" },
+    "imageSrc": { "type": "string" },
+    "imageAlt": { "type": "string" },
+    "videoSrc": { "type": "string" },
+    "youtubeId": { "type": "string" },
+    "youtubeStart": { "type": "integer" },
+    "imageSide": {
+      "type": "enumeration",
+      "enum": ["left", "right"],
+      "default": "right"
+    },
+    "tone": {
+      "type": "enumeration",
+      "enum": ["light", "navy", "warm", "grafito"],
+      "default": "light"
+    },
+    "bullets": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.line"
+    },
+    "asideEyebrow": { "type": "string" },
+    "asideTitle": { "type": "string" },
+    "asideBody": { "type": "text" },
+    "asideAction": { "type": "string" },
+    "asideHref": { "type": "string" },
+    "asideImage": { "type": "string" },
+    "asideSpecs": { "type": "text" },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    }
+  }
+}

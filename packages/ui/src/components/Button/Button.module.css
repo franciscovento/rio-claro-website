@@ -1,12 +1,14 @@
 .button {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
   border: 1px solid transparent;
-  border-radius: var(--rc-radius-pill);
-  font-family: var(--rc-font-data);
-  font-weight: var(--rc-weight-medium);
-  letter-spacing: 0.04em;
+  border-radius: var(--rc-radius-button);
+  font-family: var(--rc-font-body);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
@@ -22,13 +24,16 @@
 }
 
 .sm {
-  padding: 0.55rem 1rem;
-  font-size: 0.7rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
 .md {
-  padding: 0.8rem 1.35rem;
-  font-size: 0.78rem;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 1.0625rem 1.5rem;
+  font-size: 1rem;
 }
 
 .primary {
@@ -70,4 +75,33 @@
 .inverse:hover {
   background: var(--rc-naranjo);
   color: var(--rc-white);
+}
+
+.navy {
+  background: var(--rc-azul);
+  color: var(--rc-blanco);
+}
+
+.navy:hover {
+  background: var(--rc-azul-soft);
+}
+
+.lima {
+  background: var(--rc-lima);
+  color: var(--rc-azul);
+}
+
+.lima:hover {
+  background: #78ad32;
+  color: var(--rc-azul);
+}
+
+.link {
+  background: transparent;
+  color: inherit;
+  padding-inline: 0.15rem;
+}
+
+.link:hover {
+  color: var(--rc-naranjo);
 }

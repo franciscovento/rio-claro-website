@@ -25,6 +25,14 @@
       "type": "enumeration",
       "enum": ["light", "navy", "warm", "grafito"],
       "default": "navy"
+    },
+    "anchor": {
+      "type": "string"
+    },
+    "secondaryCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
     }
   }
 }

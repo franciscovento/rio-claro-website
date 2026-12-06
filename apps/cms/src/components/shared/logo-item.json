@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_shared_logo_items",
+  "info": {
+    "displayName": "Logo item",
+    "icon": "crown"
+  },
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "imageSrc": {
+      "type": "string"
+    }
+  }
+}

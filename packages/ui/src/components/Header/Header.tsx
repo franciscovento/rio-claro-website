@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { cx } from "../../lib/cx";
 import type { Cta, NavItem } from "../../lib/types";
 import { Button } from "../Button/Button";
@@ -13,20 +13,21 @@ export type HeaderProps = {
   cta?: Cta;
   tone?: "light" | "dark";
   overlay?: boolean;
+  position?: "static" | "fixed";
   currentPath?: string;
 };
 
 const DEFAULT_NAV: NavItem[] = [
-  { label: "Nosotros", href: "/nosotros" },
+  { label: "Inicio", href: "/" },
   { label: "Servicios", href: "/servicios" },
+  { label: "Maquinaria", href: "/maquinaria" },
   { label: "Proyectos", href: "/proyectos" },
-  { label: "Sustentabilidad", href: "/sustentabilidad" },
-  { label: "Contacto", href: "/contacto" },
+  { label: "Nosotros", href: "/nosotros" },
 ];
 
 const DEFAULT_CTA: Cta = {
-  label: "Cotiza aquí",
-  href: "/contacto",
+  label: "Cotizar",
+  href: "#cotizar",
 };
 
 export function Header({
@@ -34,9 +35,30 @@ export function Header({
   cta = DEFAULT_CTA,
   tone = "dark",
   overlay = false,
+  position = "static",
   currentPath,
 }: HeaderProps) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    if (position !== "fixed") return;
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [position]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [currentPath]);
 
   return (
     <header
@@ -44,12 +66,14 @@ export function Header({
         styles.header,
         styles[tone],
         overlay && styles.overlay,
+        position === "fixed" && styles.fixed,
+        scrolled && styles.scrolled,
         open && styles.open,
       )}
     >
       <Container width="wide" className={styles.bar}>
         <a className={styles.brand} href="/" aria-label="Río Claro Maquinarias">
-          <Logo tone={tone === "light" ? "light" : "dark"} />
+          <Logo tone={open || tone === "light" ? "light" : "dark"} />
         </a>
 
         <nav className={styles.nav} aria-label="Principal">
@@ -57,10 +81,8 @@ export function Header({
             <a
               key={item.href}
               href={item.href}
-              className={cx(
-                styles.link,
-                currentPath === item.href && styles.active,
-              )}
+              className={cx(styles.link, currentPath === item.href && styles.active)}
+              aria-current={currentPath === item.href ? "page" : undefined}
             >
               {item.label}
             </a>
@@ -68,11 +90,7 @@ export function Header({
         </nav>
 
         <div className={styles.cta}>
-          <Button
-            href={cta.href}
-            variant={tone === "light" ? "primary" : "primary"}
-            size="sm"
-          >
+          <Button href={cta.href} variant="primary" size="sm" withArrow={false}>
             {cta.label}
           </Button>
         </div>
@@ -85,23 +103,30 @@ export function Header({
           onClick={() => setOpen((value) => !value)}
         >
           <span className={styles.menuLabel}>{open ? "Cerrar" : "Menú"}</span>
-          <span className={styles.burger} />
+          <span className={cx(styles.burger, open && styles.burgerOpen)} />
         </button>
       </Container>
 
       <div
         id="rio-claro-mobile-nav"
-        className={styles.mobile}
-        hidden={!open}
+        className={cx(styles.mobile, open && styles.mobileOpen)}
       >
         <nav aria-label="Principal móvil">
-          {navItems.map((item) => (
-            <a key={item.href} href={item.href} className={styles.mobileLink}>
+          {navItems.map((item, index) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className={styles.mobileLink}
+              style={{ animationDelay: `${80 + index * 45}ms` }}
+              onClick={() => setOpen(false)}
+            >
               {item.label}
             </a>
           ))}
         </nav>
-        <Button href={cta.href}>{cta.label}</Button>
+        <Button href={cta.href} withArrow={false} onClick={() => setOpen(false)}>
+          {cta.label}
+        </Button>
       </div>
     </header>
   );

@@ -53,4 +53,31 @@ export type { SectionProps, SectionTone } from "./components/Section/Section";
 export { Logo } from "./components/Logo/Logo";
 export type { LogoProps } from "./components/Logo/Logo";
 
+export { Footer } from "./components/Footer/Footer";
+export type { FooterProps } from "./components/Footer/Footer";
+
+export { StatRow } from "./components/StatRow/StatRow";
+export type { StatRowProps, StatItem } from "./components/StatRow/StatRow";
+
+export { FeatureList } from "./components/FeatureList/FeatureList";
+export type { FeatureListProps, FeatureItem } from "./components/FeatureList/FeatureList";
+
+export { Steps } from "./components/Steps/Steps";
+export type { StepsProps, StepItem } from "./components/Steps/Steps";
+
+export { CaseList } from "./components/CaseList/CaseList";
+export type { CaseListProps, CaseItem } from "./components/CaseList/CaseList";
+
+export { Testimonials } from "./components/Testimonials/Testimonials";
+export type { TestimonialsProps, TestimonialItem } from "./components/Testimonials/Testimonials";
+
+export { LogoRow } from "./components/LogoRow/LogoRow";
+export type { LogoRowProps } from "./components/LogoRow/LogoRow";
+
+export { CardScroller } from "./components/CardScroller/CardScroller";
+export type { CardScrollerProps } from "./components/CardScroller/CardScroller";
+
+export { ScrollCue } from "./components/ScrollCue/ScrollCue";
+export type { ScrollCueProps } from "./components/ScrollCue/ScrollCue";
+
 export type { Cta, NavItem } from "./lib/types";

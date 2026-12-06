@@ -16,6 +16,10 @@
   max-width: var(--rc-container-wide);
 }
 
+.page {
+  max-width: calc(80rem + var(--rc-gutter) * 2);
+}
+
 .full {
   max-width: none;
 }

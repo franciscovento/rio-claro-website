@@ -1,0 +1,20 @@
+.cue {
+  display: inline-grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  color: #ee5b27;
+  background: transparent;
+  text-decoration: none;
+  transition: transform 220ms var(--rc-ease);
+}
+
+.cue svg {
+  width: 3.25rem;
+  height: 3.25rem;
+  display: block;
+}
+
+.cue:hover {
+  transform: translateY(3px);
+}

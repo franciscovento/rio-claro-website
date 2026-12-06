@@ -71,10 +71,17 @@
 
   /* Shape / treatment */
   --rc-radius-pill: 999px;
+  --rc-radius-button: 2px;
   --rc-radius-card: 0;
   --rc-shadow-soft: 0 24px 60px rgba(23, 23, 23, 0.18);
   --rc-header-height: 4.75rem;
   --rc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --rc-header-height: 7rem;
+  }
 }
 
 @media (max-width: 768px) {
@@ -83,6 +90,6 @@
     --rc-size-h2: 2.125rem;
     --rc-size-h3: 1.75rem;
     --rc-size-display: 3.25rem;
-    --rc-header-height: 4.25rem;
+    --rc-header-height: 7rem;
   }
 }

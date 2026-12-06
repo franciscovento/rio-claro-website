@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_sections_logo_rows",
+  "info": {
+    "displayName": "Logo row",
+    "icon": "crown"
+  },
+  "attributes": {
+    "anchor": { "type": "string" },
+    "heading": { "type": "string" },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.logo-item"
+    }
+  }
+}

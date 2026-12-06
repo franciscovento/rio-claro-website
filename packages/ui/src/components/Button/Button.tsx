@@ -3,7 +3,14 @@ import { cx } from "../../lib/cx";
 import { Icon } from "../Icon/Icon";
 import styles from "./Button.module.css";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "inverse";
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "ghost"
+  | "inverse"
+  | "navy"
+  | "lima"
+  | "link";
 export type ButtonSize = "sm" | "md";
 
 export type ButtonProps = {
@@ -13,6 +20,7 @@ export type ButtonProps = {
   children: ReactNode;
   withArrow?: boolean;
   className?: string;
+  dataFicha?: string;
 } & ButtonHTMLAttributes<HTMLButtonElement>;
 
 export function Button({
@@ -22,6 +30,7 @@ export function Button({
   children,
   withArrow = true,
   className,
+  dataFicha,
   type = "button",
   ...rest
 }: ButtonProps) {
@@ -40,7 +49,7 @@ export function Button({
 
   if (href) {
     return (
-      <a className={classNames} href={href}>
+      <a className={classNames} href={href} data-ficha={dataFicha}>
         {content}
       </a>
     );

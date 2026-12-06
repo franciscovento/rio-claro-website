@@ -36,6 +36,6 @@
 
 @media (max-width: 768px) {
   .section {
-    padding-block: var(--rc-space-7);
+    padding-block: var(--rc-space-8);
   }
 }

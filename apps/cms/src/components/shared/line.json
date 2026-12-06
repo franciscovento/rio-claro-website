@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_shared_lines",
+  "info": {
+    "displayName": "Line",
+    "icon": "bulletList"
+  },
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

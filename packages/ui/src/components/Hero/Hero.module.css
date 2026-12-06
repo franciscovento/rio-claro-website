@@ -13,10 +13,10 @@
 }
 
 .default {
-  min-height: 78svh;
+  min-height: clamp(32rem, 54vw, 49rem);
 }
 
-.media {
+.hero .media {
   position: absolute;
   inset: 0;
   min-height: 100%;
@@ -25,7 +25,7 @@
 
 .trajectories {
   position: absolute;
-  inset: 12% -8% -8% 28%;
+  inset: 0;
   z-index: 2;
 }
 
@@ -33,20 +33,496 @@
   position: relative;
   z-index: 3;
   display: grid;
-  gap: var(--rc-space-4);
+  gap: 0.85rem;
   align-content: center;
-  padding-block: var(--rc-space-8) var(--rc-space-7);
-  max-width: 52rem;
+  width: 100%;
+  padding: clamp(4.5rem, 9vw, 6.5rem) max(1.25rem, 5.4vw);
 }
 
-.description {
-  max-width: 32rem;
+.kicker {
+  font-size: 0.82rem;
+  font-weight: var(--rc-weight-medium);
+  letter-spacing: 0.18em;
+  margin-bottom: 0.35rem;
+}
+
+.content .description {
+  max-width: 41rem;
+  margin-top: 0.55rem;
   color: var(--rc-blanco) !important;
-  opacity: 0.92;
+  font-size: 1.125rem;
+  font-weight: var(--rc-weight-regular);
+  line-height: 1.4;
+  opacity: 0.94;
+}
+
+.content :global(h1) {
+  max-width: 54rem;
+  font-size: clamp(2.7rem, 5.67vw, 5.1rem);
+  font-weight: var(--rc-weight-bold);
+  line-height: 0.86;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-wrap: wrap;
+}
+
+.alignCenter .content {
+  margin-inline: auto;
+  justify-items: center;
+  text-align: center;
+}
+
+.alignCenter .description {
+  margin-inline: auto;
+}
+
+.alignCenter .actions {
+  justify-content: center;
 }
 
 .actions {
-  margin-top: var(--rc-space-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1rem;
+  margin-top: 2.25rem;
+}
+
+.end .content {
+  align-content: end;
+  padding-bottom: var(--rc-space-8);
+}
+
+/* Proyectos: Barlow 64/70 title, Inter lead, photo mirrored like the frame. */
+.portfolio {
+  margin-top: calc(var(--rc-header-height) * -1);
+  min-height: 46.7rem;
+}
+
+.portfolio .media :global(img),
+.portfolio .media :global(video) {
+  transform: scaleX(-1);
+}
+
+.portfolio .content {
+  position: absolute;
+  inset: 0;
+  align-content: start;
+  justify-items: start;
+  gap: 0;
+  padding: 18.5rem max(1.25rem, 5.4vw) 5.4rem;
+}
+
+.portfolio .kicker {
+  font-family: var(--rc-font-data);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25rem;
+  margin-bottom: 1.15rem;
+  text-transform: uppercase;
+}
+
+.portfolio .content :global(h1) {
+  max-width: 60.5rem;
+  font-family: var(--rc-font-caption);
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 4.375rem;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.portfolio .description {
+  max-width: 62.25rem;
+  margin-top: 1.35rem;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.75rem;
+}
+
+.portfolio .actions {
+  margin-top: 3.75rem;
+}
+
+.portfolio .actions :global(a) {
+  min-height: 3.25rem;
+  padding: 1.125rem 0.75rem;
+  font-family: var(--rc-font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.portfolio .actions :global(a):first-child {
+  min-width: 18.875rem;
+  justify-content: center;
+}
+
+.portfolio .actions :global(a):last-child {
+  min-width: 12.4rem;
+  justify-content: center;
+}
+
+/* Home portada: the copy sits low in a 742px frame, 44px above the edge. */
+.stage {
+  min-height: calc(46.375rem - var(--rc-header-height));
+}
+
+.stage .content {
+  position: absolute;
+  inset: 0;
+  align-content: end;
+  gap: 0;
+  padding: 2rem max(1.25rem, 5.5vw) 2.75rem;
+}
+
+.stage .content :global(h1) {
+  max-width: 47.6rem;
+  font-size: clamp(2.6rem, 5.1vw, 4.75rem);
+  line-height: 0.88;
+}
+
+.stage .description {
+  max-width: 40.6rem;
+  margin-top: 1.85rem;
+  font-weight: var(--rc-weight-medium);
+  line-height: 1.45;
+}
+
+.stage .actions {
+  margin-top: 4.4rem;
+}
+
+.stageTall {
+  margin-top: calc(var(--rc-header-height) * -1);
+  min-height: 46.42rem;
+}
+
+.stageTall .content {
+  align-content: end;
+  gap: 0;
+  padding: 2rem max(1.25rem, 4.6vw) 2.75rem;
+}
+
+.stageTall .kicker {
+  font-family: var(--rc-font-data);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25rem;
+  margin-bottom: 0.35rem;
+  text-transform: uppercase;
+}
+
+.stageTall .content :global(h1) {
+  max-width: 51.5rem;
+  font-family: var(--rc-font-caption);
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 3.4375rem;
+  letter-spacing: 0;
+}
+
+.stageTall .content :global(h1) strong {
+  font-weight: 900;
+}
+
+.stageTall .description {
+  max-width: 36.2rem;
+  margin-top: 0.85rem;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.75rem;
+}
+
+.stageTall .actions {
+  margin-top: 2.25rem;
+}
+
+.stageTall .actions :global(a) {
+  min-height: 3.25rem;
+  padding: 1.125rem 0.75rem;
+  font-family: var(--rc-font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.stageTall .actions :global(a):first-child {
+  min-width: 12.4rem;
+  justify-content: center;
+}
+
+.stageTall .actions :global(a):last-child {
+  min-width: 18.875rem;
+  justify-content: center;
+}
+
+/* Servicios and Nosotros: a 743px frame. Servicios is Barlow 900 at 48px; Nosotros centers a 64px title. */
+.stageLead {
+  margin-top: calc(var(--rc-header-height) * -1);
+  min-height: 46.42rem;
+}
+
+.stageLead .content {
+  align-content: start;
+  gap: 0;
+  padding: 24.25rem max(1.25rem, 5vw) 4rem;
+}
+
+.stageLead .kicker {
+  font-family: var(--rc-font-data);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25rem;
+  margin-bottom: 0.85rem;
+  text-transform: uppercase;
+}
+
+.stageLead .content :global(h1) {
+  max-width: 51.5rem;
+  font-family: var(--rc-font-caption);
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 3.4375rem;
+  letter-spacing: 0;
+}
+
+.stageLead .content :global(h1) strong {
+  font-weight: 900;
+}
+
+.stageLead .content .description {
+  max-width: 44rem;
+  margin-top: 1.15rem;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.75rem;
+  white-space: pre-line;
+}
+
+.stageLead.alignCenter .content {
+  justify-items: center;
+  text-align: center;
+}
+
+.stageLead.alignCenter .content :global(h1) {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 4.375rem;
+}
+
+.stageLead.alignCenter .content :global(h1) strong {
+  font-weight: 700;
+}
+
+.stageLead.alignCenter .content .description {
+  max-width: 51.3rem;
+  margin-inline: auto;
+}
+
+.billboard {
+  min-height: 35rem;
+}
+
+.billboard .content {
+  position: absolute;
+  inset: 0;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 0;
+  padding: 4rem 1.5rem;
+}
+
+.billboard .content :global(h1) {
+  max-width: 52rem;
+  font-family: var(--rc-font-caption);
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 3.4375rem;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.billboard .actions {
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.billboard .actions :global(a) {
+  min-height: 3rem;
+  padding: 1.5rem 1rem;
+  font-family: var(--rc-font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Servicios and Proyectos: a kicker and a paragraph in the frame, not a portada title. */
+.poster {
+  min-height: calc(46.375rem - var(--rc-header-height));
+}
+
+.poster .content {
+  position: absolute;
+  inset: 0;
+  align-content: center;
+  justify-items: start;
+  gap: 0;
+  padding: 5.5rem max(1.25rem, 5.5vw) 9rem;
+}
+
+.poster .description {
+  max-width: 44rem;
+  margin-top: 4.75rem;
+  font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+  font-weight: var(--rc-weight-medium);
+  line-height: 1.45;
+}
+
+.poster .actions {
+  margin-top: 2.75rem;
+}
+
+.centerLine {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 42%;
+  margin: 0;
+  text-align: center;
+  color: var(--rc-blanco);
+  font-family: var(--rc-font-data);
+  font-size: 0.82rem;
+  font-weight: var(--rc-weight-medium);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Aliados: a shorter inset frame with a bold caption, not the portada title. */
+.band {
+  min-height: 0;
+  background: transparent;
+}
+
+.band .media {
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: 32.8125rem;
+  min-height: 0;
+  margin: 0 5rem;
+}
+
+.band .media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 42%;
+  background: linear-gradient(transparent, rgba(17, 24, 32, 0.62));
+  pointer-events: none;
+}
+
+.band .content {
+  position: absolute;
+  left: 5rem;
+  right: 5rem;
+  bottom: 0;
+  width: auto;
+  height: 32.8125rem;
+  align-content: end;
+  justify-items: center;
+  text-align: center;
+  padding: 0 1.5rem 3.5rem;
+  gap: 0;
+}
+
+.band .content :global(h1) {
+  max-width: 51rem;
+  font-family: var(--rc-font-caption);
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 4rem;
+  letter-spacing: 0;
+}
+
+.band .content :global(h1) strong {
+  font-weight: 700;
+}
+
+.frame {
+  min-height: 0;
+  background: transparent;
+}
+
+.frame .media {
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: 35rem;
+  min-height: 0;
+  margin: 0 5rem;
+}
+
+.frame .content {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  max-width: none;
+  margin-inline: 5rem;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+
+.frame .content :global(h1) {
+  max-width: 51.5rem;
+  font-family: var(--rc-font-caption);
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 3.4375rem;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.frame .content :global(h1) strong {
+  font-weight: 800;
+}
+
+.frame .actions {
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.frame .actions :global(a) {
+  min-height: 3.25rem;
+  min-width: 12.4rem;
+  justify-content: center;
+  padding: 1.125rem 0.75rem;
+  font-family: var(--rc-font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.band .actions {
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.cue {
+  position: absolute;
+  z-index: 4;
+  right: var(--rc-gutter);
+  bottom: var(--rc-space-5);
 }
 
 .iconRow {
@@ -69,10 +545,169 @@
   text-transform: uppercase;
 }
 
+@media (max-width: 760px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--rc-azul);
+  }
+
+  .hero > .media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .media :global([class*="scrim"]) {
+    display: none;
+  }
+
+  .trajectories,
+  .cue {
+    display: none;
+  }
+
+  .content,
+  .poster .content {
+    position: relative;
+    inset: auto;
+    max-width: none;
+    align-content: start;
+    padding: 1.75rem 1.25rem 2.25rem;
+  }
+
+  .poster .description {
+    margin-top: 1.25rem;
+  }
+
+  .frame .media {
+    height: 24rem;
+    margin: 0;
+  }
+
+  .frame .content {
+    margin: 0;
+    margin-inline: 0;
+    justify-items: start;
+    text-align: left;
+    align-content: end;
+    padding: 1.5rem 1.25rem 1.75rem;
+  }
+
+  .frame .content :global(h1) {
+    max-width: 17.5rem;
+    text-align: left;
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 2.05rem;
+  }
+
+  .frame .content :global(h1) strong {
+    font-weight: 800;
+  }
+
+  .frame .actions {
+    justify-content: flex-start;
+    margin-top: 1.15rem;
+  }
+
+  .frame .actions :global(a) {
+    width: auto;
+    min-width: 12.4rem;
+  }
+
+  .portfolio {
+    margin-top: 0;
+    min-height: 0;
+  }
+
+  .portfolio .content {
+    position: relative;
+    padding: 1.75rem 1.25rem 2.25rem;
+  }
+
+  .portfolio .content :global(h1) {
+    font-size: 2.4rem;
+    line-height: 2.6rem;
+  }
+
+  .portfolio .description {
+    font-size: 1.05rem;
+    line-height: 1.45rem;
+  }
+
+  .portfolio .actions :global(a),
+  .portfolio .actions :global(a):first-child,
+  .portfolio .actions :global(a):last-child {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .stageTall,
+  .stageLead {
+    margin-top: 0;
+    min-height: 0;
+  }
+
+  .stageTall .content,
+  .stageLead .content,
+  .billboard .content {
+    position: relative;
+    padding: 1.75rem 1.25rem 2.25rem;
+  }
+
+  .billboard .content {
+    justify-items: start;
+    text-align: left;
+    align-content: end;
+  }
+
+  .billboard .actions {
+    justify-content: flex-start;
+  }
+
+  .billboard .content :global(h1) {
+    text-align: left;
+  }
+
+  .stageTall .content :global(h1),
+  .stageLead .content :global(h1),
+  .stageLead.alignCenter .content :global(h1),
+  .billboard .content :global(h1) {
+    font-size: 2.1rem;
+    line-height: 2.4rem;
+  }
+
+  .stageTall .actions :global(a),
+  .stageTall .actions :global(a):first-child,
+  .stageTall .actions :global(a):last-child {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .centerLine {
+    position: relative;
+    top: auto;
+    padding: 1.25rem 1.25rem 0;
+  }
+
+  .content :global(h1) {
+    text-transform: uppercase;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 @media (max-width: 900px) {
   .content {
     max-width: none;
-    padding-top: calc(var(--rc-header-height) + var(--rc-space-6));
   }
 
   .iconRow {
@@ -80,13 +715,134 @@
   }
 
   .trajectories {
-    inset: 42% -20% -5% 0;
-    opacity: 0.85;
+    opacity: 0.9;
   }
 }
 
 @media (max-width: 560px) {
   .iconRow {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 1100px) {
+  .band {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    background: var(--rc-azul);
+    padding: 3.5rem 2rem;
+  }
+
+  .band .media {
+    width: 100%;
+    height: 20rem;
+    margin: 0;
+  }
+
+  .band .content {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    height: auto;
+    align-content: start;
+    justify-items: start;
+    text-align: left;
+    padding: 0;
+  }
+
+  .band .content :global(h1) {
+    max-width: 44rem;
+    font-size: 2.25rem;
+    line-height: 2.25rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .stage {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--rc-azul);
+  }
+
+  .stage .media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 20rem;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .stage .media :global([class*="scrim"]),
+  .stage .trajectories,
+  .stage .cue {
+    display: none;
+  }
+
+  .stage .content {
+    position: relative;
+    inset: auto;
+    align-content: start;
+    gap: 1.25rem;
+    padding: 2.5rem 2rem 3rem;
+  }
+
+  .stage .content :global(h1) {
+    max-width: none;
+    font-size: 3rem;
+    line-height: 1.1;
+  }
+
+  .stage .description {
+    margin-top: 0;
+    max-width: none;
+    font-size: 1.25rem;
+    line-height: 1.45;
+  }
+
+  .stage .actions {
+    margin-top: 0;
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .stage {
+    min-height: 0;
+  }
+
+  .stage .content {
+    align-content: start;
+    gap: 1.25rem;
+    padding: 1.75rem 1.25rem 2.25rem;
+  }
+
+  .stage .content :global(h1) {
+    max-width: none;
+    font-size: 2.25rem;
+    line-height: 2.25rem;
+  }
+
+  .stage .description {
+    margin-top: 0;
+    max-width: none;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .stage .actions {
+    margin-top: 0;
+  }
+
+  .band {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .band .media {
+    height: 14.375rem;
   }
 }

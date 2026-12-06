@@ -6,11 +6,16 @@
     "icon": "landscape"
   },
   "attributes": {
+    "anchor": {
+      "type": "string"
+    },
     "image": {
       "type": "media",
       "multiple": false,
-      "required": true,
       "allowedTypes": ["images"]
+    },
+    "imageSrc": {
+      "type": "string"
     },
     "alt": {
       "type": "string"

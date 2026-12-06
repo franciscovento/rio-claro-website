@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_sections_case_lists",
+  "info": {
+    "displayName": "Case list",
+    "description": "Numbered projects with metric tiles.",
+    "icon": "briefcase"
+  },
+  "attributes": {
+    "anchor": { "type": "string" },
+    "heading": { "type": "string" },
+    "intro": { "type": "text" },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.case"
+    }
+  }
+}

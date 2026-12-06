@@ -2,7 +2,7 @@
 
 Monorepo de la web corporativa **Río Claro Maquinarias** (Ruta 2 · Flujo). Contiene el frontend Next.js, el CMS Strapi y la librería de componentes documentada en Storybook.
 
-No hay páginas de producto terminadas en este repositorio. El objetivo de esta base es poder componer esas páginas rápido, a partir de bloques reutilizables y contenido CMS.
+El sitio público (Inicio, Servicios, Maquinaria, Proyectos y Nosotros) se compone desde Strapi. Si el CMS no responde, el frontend usa el mismo contenido de respaldo en `apps/web/src/content/site.json`.
 
 ## Requisitos
 
@@ -106,7 +106,7 @@ pnpm build:storybook        # packages/ui/storybook-static
 
 1. En Strapi, una `Page` tiene `slug` + `sections` (dynamic zone).
 2. En Next.js, una ruta futura (`app/[slug]/page.tsx`) pedirá la page con `getPageBySlug` (`apps/web/src/lib/strapi.ts`).
-3. Un mapper (aún no escrito a propósito) convertirá cada bloque CMS en el componente de `@rio-claro/ui`.
+3. `PageSections` convierte cada bloque CMS en el componente de `@rio-claro/ui`.
 
 El cliente Strapi ya está, para no rehacer el patrón de marius-web cuando se implementen las páginas.
 

@@ -18,7 +18,7 @@
     },
     "variant": {
       "type": "enumeration",
-      "enum": ["photo", "overlay", "icon", "content"],
+      "enum": ["photo", "overlay", "icon", "content", "machine", "panel"],
       "default": "photo"
     },
     "icon": {
@@ -45,6 +45,25 @@
       "type": "enumeration",
       "enum": ["none", "trajectories", "diagonal", "scrim"],
       "default": "none"
+    },
+    "imageSrc": {
+      "type": "string"
+    },
+    "imageAlt": {
+      "type": "string"
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "actionLabel": {
+      "type": "string"
+    },
+    "specs": {
+      "type": "text"
+    },
+    "ficha": {
+      "type": "boolean",
+      "default": false
     }
   }
 }

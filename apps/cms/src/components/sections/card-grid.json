@@ -14,6 +14,47 @@
       "enum": ["light", "navy", "warm", "grafito"],
       "default": "light"
     },
+    "intro": {
+      "type": "text"
+    },
+    "anchor": {
+      "type": "string"
+    },
+    "imageSrc": {
+      "type": "string"
+    },
+    "imageAlt": {
+      "type": "string"
+    },
+    "photos": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.photo"
+    },
+    "align": {
+      "type": "enumeration",
+      "enum": ["start", "center"],
+      "default": "start"
+    },
+    "columns": {
+      "type": "enumeration",
+      "enum": ["2", "3", "6"],
+      "default": "3"
+    },
+    "carousel": {
+      "type": "boolean",
+      "default": false
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    },
+    "secondaryCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    },
     "cards": {
       "type": "component",
       "repeatable": true,

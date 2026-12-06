@@ -9,6 +9,7 @@
     "dev:storybook": "pnpm --filter @rio-claro/ui storybook",
     "build": "pnpm --filter @rio-claro/web --filter @rio-claro/cms --filter @rio-claro/ui build",
     "build:web": "pnpm --filter @rio-claro/web build",
+    "preview:static": "STATIC_EXPORT=1 pnpm --filter @rio-claro/web build && rm -rf preview && cp -R apps/web/.next-preview preview",
     "build:cms": "pnpm --filter @rio-claro/cms build",
     "build:storybook": "pnpm --filter @rio-claro/ui build-storybook",
     "lint": "pnpm --filter @rio-claro/web lint"

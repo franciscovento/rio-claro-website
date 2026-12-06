@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_shared_photos",
+  "info": {
+    "displayName": "Photo",
+    "icon": "picture"
+  },
+  "attributes": {
+    "imageSrc": {
+      "type": "string",
+      "required": true
+    },
+    "imageAlt": {
+      "type": "string"
+    }
+  }
+}

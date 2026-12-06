@@ -1,32 +1,21 @@
 .logo {
   display: inline-flex;
-  flex-direction: column;
-  gap: 0.05rem;
-  line-height: 1;
-  text-decoration: none;
+  align-items: center;
+  line-height: 0;
 }
 
-.primary {
-  font-family: var(--rc-font-display);
-  font-weight: var(--rc-weight-bold);
-  font-size: 1.35rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.logo img {
+  display: block;
+  height: 2.7rem;
+  width: auto;
 }
 
-.secondary {
-  font-family: var(--rc-font-data);
-  font-size: 0.62rem;
-  font-weight: var(--rc-weight-medium);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--rc-naranjo);
+.compact img {
+  height: 2.15rem;
 }
 
-.dark .primary {
-  color: var(--rc-azul);
-}
-
-.light .primary {
-  color: var(--rc-blanco);
+@media (max-width: 760px) {
+  .logo img {
+    height: 2.35rem;
+  }
 }

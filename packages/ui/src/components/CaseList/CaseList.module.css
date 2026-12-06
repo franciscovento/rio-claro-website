@@ -1,0 +1,153 @@
+.wrap {
+  display: grid;
+  gap: var(--rc-space-5);
+}
+
+.list {
+  display: grid;
+  gap: var(--rc-space-7);
+}
+
+.case {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.6rem 2rem;
+  align-items: start;
+  scroll-margin-top: calc(var(--rc-header-height) + 1rem);
+}
+
+.case:not(:first-child) .gallery {
+  order: 3;
+}
+
+.gallery {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 2.07fr 1fr 1fr;
+  gap: 1.45rem;
+}
+
+.case:nth-child(even) .gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gallery img {
+  width: 100%;
+  height: 22.0625rem;
+  object-fit: cover;
+}
+
+.case:nth-child(even) .gallery img {
+  height: 18.8125rem;
+}
+
+.copy {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1.7rem;
+  row-gap: 0.7rem;
+  align-items: start;
+}
+
+.index,
+.title {
+  margin: 0;
+  font-family: var(--rc-font-body);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 2.1875rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.index {
+  color: var(--rc-naranjo);
+}
+
+.title {
+  color: #000;
+}
+
+.body {
+  grid-column: 2;
+  margin: 0;
+  max-width: 28.6rem;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.6875rem;
+  color: #000;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 12rem);
+  gap: 1.5rem;
+}
+
+.stat {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+  width: 12rem;
+  min-height: 12rem;
+  padding: 1.35rem 1.05rem;
+  background: var(--rc-azul);
+  color: var(--rc-blanco);
+}
+
+.stat strong {
+  font-family: var(--rc-font-data);
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: #8ac03f;
+  line-height: 2.75rem;
+}
+
+.stat > span {
+  font-family: var(--rc-font-data);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1rem;
+  color: #fff;
+}
+
+@media (max-width: 800px) {
+  .case {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .gallery,
+  .case:nth-child(even) .gallery {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    order: 0;
+  }
+
+  .case:not(:first-child) .gallery {
+    order: 0;
+  }
+
+  .gallery img,
+  .case:nth-child(even) .gallery img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    display: block;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .stat {
+    width: auto;
+    min-height: 0;
+  }
+
+  .body {
+    grid-column: 1 / -1;
+  }
+}

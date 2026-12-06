@@ -29,6 +29,32 @@
       "type": "component",
       "repeatable": true,
       "component": "shared.link"
+    },
+    "serviceLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.link"
+    },
+    "socialLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.link"
+    },
+    "phone": {
+      "type": "string",
+      "default": "+56 9 0000 0000"
+    },
+    "whatsappNumber": {
+      "type": "string",
+      "default": "56900000000",
+      "description": "Placeholder. Digits only, including country code. Used to build the wa.me link."
+    },
+    "whatsappMessage": {
+      "type": "text",
+      "default": "Hola Río Claro Maquinarias, quiero cotizar un proyecto."
+    },
+    "footerSummary": {
+      "type": "text"
     }
   }
 }

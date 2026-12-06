@@ -1,0 +1,116 @@
+.light,
+.navy {
+  display: grid;
+  justify-items: center;
+  gap: var(--rc-space-4);
+  text-align: center;
+}
+
+.sectionTitle.sectionTitle {
+  font-family: var(--rc-font-caption);
+  font-size: 2.25rem;
+  line-height: 2.25rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.navy .intro {
+  color: #fff;
+  max-width: 50.7rem;
+  font-size: 1.125rem;
+  line-height: 1.6875rem;
+}
+
+.intro {
+  max-width: 48.5rem;
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.6875rem;
+  color: var(--rc-azul);
+}
+
+.grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  text-align: left;
+  margin-top: var(--rc-space-3);
+}
+
+.card {
+  margin: 0;
+  min-height: 17.5rem;
+  padding: 1.5rem 1.45rem 1.35rem;
+  background: #d9d9d9;
+  border-radius: 4px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.85rem;
+  align-content: start;
+}
+
+.stars {
+  display: flex;
+  gap: 1.625rem;
+}
+
+.stars svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: #ee5b27;
+}
+
+.card blockquote {
+  margin: 0;
+  font-family: var(--rc-font-data);
+  font-size: 0.77rem;
+  font-weight: 400;
+  line-height: 0.95rem;
+  color: #000;
+}
+
+.card figcaption {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.avatar {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: #c8c8c8;
+  object-fit: cover;
+}
+
+.person {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.card strong {
+  font-family: var(--rc-font-data);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.2rem;
+  color: #000;
+}
+
+.person span,
+.service {
+  font-family: var(--rc-font-data);
+  font-size: 0.71rem;
+  font-weight: 400;
+  line-height: 0.95rem;
+  color: #000;
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

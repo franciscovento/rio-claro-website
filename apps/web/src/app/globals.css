@@ -3,6 +3,38 @@
 
 :root {
   --rc-font-display: var(--font-display), "Barlow Condensed", sans-serif;
+  --rc-font-caption: var(--font-caption), Barlow, sans-serif;
   --rc-font-body: var(--font-body), Inter, "Helvetica Neue", sans-serif;
   --rc-font-data: var(--font-data), "Space Grotesk", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--rc-header-height) + 0.75rem);
+}
+
+body {
+  padding-top: var(--rc-header-height);
+}
+
+button.rc-send {
+  border: 0;
+  cursor: pointer;
+  background: var(--rc-naranjo);
+  color: white;
+  font-family: var(--rc-font-data);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.9rem 1.4rem;
+  border-radius: var(--rc-radius-button);
+}
+
+button.rc-send:hover {
+  background: var(--rc-naranjo-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

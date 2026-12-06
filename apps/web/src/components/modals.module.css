@@ -1,0 +1,254 @@
+.dialog {
+  width: min(1080px, calc(100vw - 1.5rem));
+  max-height: min(92svh, 860px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: var(--rc-white);
+  color: var(--rc-grafito);
+  overflow: auto;
+  box-shadow: var(--rc-shadow-soft);
+}
+
+.dialog::backdrop {
+  background: rgba(23, 23, 23, 0.62);
+}
+
+.dialog[open] {
+  animation: rc-pop 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dialog[open]::backdrop {
+  animation: rc-fade 320ms ease;
+}
+
+.quote {
+  display: grid;
+  grid-template-columns: 0.86fr 1.14fr;
+  min-height: 100%;
+}
+
+.intro {
+  background: var(--rc-azul);
+  color: var(--rc-blanco);
+  padding: 2.2rem 2rem 2rem;
+  display: grid;
+  align-content: space-between;
+  gap: 1.5rem;
+}
+
+.kicker {
+  color: var(--rc-lima);
+  font-family: var(--rc-font-data);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.intro h2 {
+  margin: 0.6rem 0 0.7rem;
+  font-family: var(--rc-font-display);
+  font-size: clamp(2.2rem, 4vw, 3.3rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.intro p {
+  margin: 0;
+  color: rgba(243, 242, 237, 0.86);
+  max-width: 28rem;
+}
+
+.points {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points strong {
+  display: block;
+  letter-spacing: 0.04em;
+  font-size: 0.92rem;
+}
+
+.points span {
+  display: block;
+  color: rgba(243, 242, 237, 0.75);
+  font-size: 0.9rem;
+}
+
+.form {
+  position: relative;
+  padding: 2.2rem 1.6rem 1.5rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.form h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--rc-font-display);
+  font-size: 2.2rem;
+  letter-spacing: -0.03em;
+}
+
+.close {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-family: var(--rc-font-data);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.form label {
+  display: grid;
+  gap: 0.35rem;
+  font-family: var(--rc-font-data);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.form label span em {
+  color: var(--rc-naranjo);
+  font-style: normal;
+}
+
+.form input,
+.form select,
+.form textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: #e6e4de;
+  color: var(--rc-azul);
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 0.9rem 0.85rem;
+  border-radius: 2px;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+  outline: none;
+  border-bottom-color: var(--rc-naranjo);
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.submitRow {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hint {
+  margin: 0;
+  color: var(--rc-ink-muted);
+  font-size: 0.82rem;
+}
+
+.direct {
+  color: var(--rc-naranjo);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ficha {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+}
+
+.ficha img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 16rem;
+}
+
+.fichaBody {
+  padding: 2rem 1.5rem;
+  display: grid;
+  align-content: center;
+  gap: 0.8rem;
+}
+
+.fichaBody h2 {
+  margin: 0;
+  font-family: var(--rc-font-display);
+  font-size: 2.6rem;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.specs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.specs li::before {
+  content: "↓ ";
+  color: var(--rc-naranjo);
+}
+
+@keyframes rc-pop {
+  from {
+    transform: translateY(22px) scale(0.985);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes rc-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 800px) {
+  .quote,
+  .ficha,
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dialog {
+    width: calc(100vw - 0.8rem);
+    max-height: calc(100svh - 0.8rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open],
+  .dialog[open]::backdrop {
+    animation: none;
+  }
+}

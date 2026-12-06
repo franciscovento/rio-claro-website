@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_sections_stat_rows",
+  "info": {
+    "displayName": "Stat row",
+    "description": "Metric strip. Maps to StatRow.",
+    "icon": "apps"
+  },
+  "attributes": {
+    "anchor": { "type": "string" },
+    "heading": { "type": "string" },
+    "tone": {
+      "type": "enumeration",
+      "enum": ["light", "navy"],
+      "default": "light"
+    },
+    "scrollTarget": { "type": "string" },
+    "variant": {
+      "type": "enumeration",
+      "enum": ["display", "metric"],
+      "default": "display"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.stat"
+    }
+  }
+}

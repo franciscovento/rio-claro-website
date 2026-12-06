@@ -31,7 +31,14 @@
         "sections.card-grid",
         "sections.icon-row",
         "sections.media-block",
-        "sections.cta-banner"
+        "sections.cta-banner",
+        "sections.stat-row",
+        "sections.feature-list",
+        "sections.steps",
+        "sections.case-list",
+        "sections.testimonials",
+        "sections.logo-row",
+        "sections.split"
       ]
     }
   }

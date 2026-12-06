@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_sections_feature_lists",
+  "info": {
+    "displayName": "Feature list",
+    "description": "Navy service rows or chips. Maps to FeatureList.",
+    "icon": "layer"
+  },
+  "attributes": {
+    "anchor": { "type": "string" },
+    "heading": { "type": "string" },
+    "intro": { "type": "text" },
+    "imageSrc": { "type": "string" },
+    "imageAlt": { "type": "string" },
+    "variant": {
+      "type": "enumeration",
+      "enum": ["rows", "chips"],
+      "default": "rows"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.feature"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_sections_steps",
+  "info": {
+    "displayName": "Steps",
+    "description": "Numbered process or values. Maps to Steps.",
+    "icon": "numberList"
+  },
+  "attributes": {
+    "anchor": { "type": "string" },
+    "kicker": { "type": "string" },
+    "kickerTone": { "type": "enumeration", "enum": ["naranjo", "grafito"], "default": "naranjo" },
+    "heading": { "type": "string" },
+    "intro": { "type": "text" },
+    "columns": {
+      "type": "enumeration",
+      "enum": ["2", "3"],
+      "default": "3"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.step"
+    }
+  }
+}

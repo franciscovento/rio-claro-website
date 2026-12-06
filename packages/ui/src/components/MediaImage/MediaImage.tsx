@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { cx } from "../../lib/cx";
 import { Trajectory } from "../Trajectory/Trajectory";
+import { BackgroundVideo } from "./BackgroundVideo";
 import styles from "./MediaImage.module.css";
 
 export type MediaOverlay = "none" | "trajectories" | "diagonal" | "scrim";
@@ -12,6 +13,10 @@ export type MediaImageProps = {
   overlay?: MediaOverlay;
   aspect?: MediaAspect;
   className?: string;
+  /** Muted looping backdrop. The still image stays underneath as the poster. */
+  videoSrc?: string;
+  /** Preload and play immediately instead of waiting until the frame is near the viewport. */
+  videoPriority?: boolean;
 };
 
 export function MediaImage({
@@ -20,6 +25,8 @@ export function MediaImage({
   overlay = "none",
   aspect = "photo",
   className,
+  videoSrc,
+  videoPriority = false,
 }: MediaImageProps) {
   const isPhoto = src.startsWith("placeholder:");
 
@@ -34,6 +41,14 @@ export function MediaImage({
       ) : (
         <img className={styles.img} src={src} alt={alt} />
       )}
+      {videoSrc ? (
+        <BackgroundVideo
+          src={videoSrc}
+          poster={isPhoto ? undefined : src}
+          priority={videoPriority}
+          className={styles.video}
+        />
+      ) : null}
       {overlay !== "none" ? <div className={styles.scrim} /> : null}
       {overlay === "trajectories" ? (
         <Trajectory className={styles.overlayGraphic} variant="flow" />

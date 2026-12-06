@@ -19,6 +19,14 @@
   stroke-width: 2.4;
 }
 
+.strokeWhite {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .strokeGrafito {
   stroke: var(--rc-grafito);
 }
