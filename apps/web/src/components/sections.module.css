@@ -65,7 +65,7 @@
 }
 
 .fleetSection {
-  padding: 3.5rem 5rem !important;
+  padding: 4rem 5rem 5rem !important;
   overflow: hidden;
 }
 
@@ -138,8 +138,8 @@
 .fleetCards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  width: 70%;
+  gap: clamp(2rem, 6vw, 6.5rem);
+  width: min(61rem, 100%);
   margin-inline: auto;
 }
 
@@ -534,19 +534,19 @@
 }
 
 .split.flotaSplit {
-  grid-template-columns: minmax(0, 39.2rem) minmax(0, 1fr);
-  gap: 3.5rem;
-  align-items: start;
+  grid-template-columns: minmax(0, 52rem) minmax(16rem, 24rem);
+  gap: 3.5rem 4rem;
+  align-items: center;
 }
 
 .split.flotaSplit.splitReverse {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 39.2rem);
+  grid-template-columns: minmax(16rem, 24rem) minmax(0, 52rem);
 }
 
 .flotaSplit .media.media {
   width: 100%;
   min-height: 0;
-  aspect-ratio: 627 / 535;
+  aspect-ratio: 16 / 10;
   height: auto;
 }
 
@@ -678,7 +678,7 @@
 }
 
 .equipSection.equipSection {
-  padding-top: 11.6rem;
+  padding-top: 8.5rem;
 }
 
 .stepsSection.stepsSection {
@@ -701,9 +701,8 @@
 
 .split.equip {
   grid-template-columns: minmax(0, 1fr) 27.2rem;
-  gap: 3rem;
+  gap: 3.5rem;
   align-items: start;
-  padding-right: 5.9rem;
 }
 
 .equip .equipLead {
@@ -711,9 +710,9 @@
 }
 
 .equip .bullets {
-  max-width: 29rem;
-  margin-top: 3.25rem;
-  gap: 2.75rem;
+  max-width: 29.5rem;
+  margin-top: 2.5rem;
+  gap: 2.25rem;
 }
 
 .equip .bullets li {
@@ -722,20 +721,21 @@
 }
 
 .equip .stack .media.media {
-  height: 18.2rem;
+  height: 22rem;
   min-height: 0;
   aspect-ratio: auto;
-  margin: -5.45rem 0 -12.75rem;
+  margin: -7.5rem 0.5rem -11.5rem 1.5rem;
 }
 
 .equip .stack .media img {
   object-fit: contain;
+  object-position: center bottom;
 }
 
 .equip .aside {
-  min-height: 31.5rem;
-  padding: 2rem 3rem 2.3rem 2rem;
-  gap: 0.4rem;
+  min-height: 27rem;
+  padding: 12.5rem 2.25rem 2.25rem;
+  gap: 0.45rem;
 }
 
 .equip .aside h3 {

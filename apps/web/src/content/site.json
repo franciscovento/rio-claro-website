@@ -392,7 +392,7 @@
         {
           "__component": "sections.hero",
           "layout": "frame",
-          "title": "Proyectos de gran escala con\nel respaldo que tu obra exige.",
+          "title": "Proyectos de **gran escala** con\nel **respaldo** que tu obra exige.",
           "imageSrc": "/media/nosotros-faena.jpg",
           "imageAlt": "Camiones tolva y excavadora trabajando en una faena",
           "showTrajectories": false,
@@ -669,7 +669,7 @@
           "layout": "stage",
           "size": "tall",
           "kicker": "Flota certificada",
-          "title": "**Tecnología** Y potencia\nen cada **obra**",
+          "title": "**Tecnología** y potencia\nen cada **obra**",
           "description": "Conoce nuestra flota de maquinaria pesada disponible para arriendo y proyectos viales o industriales.",
           "imageSrc": "/media/hero-maquinaria.jpg",
           "imageAlt": "Flota de camiones tolva y excavadoras en faena",
@@ -698,7 +698,7 @@
               "specs": "Potencia Bruta: 107 kW / 143 hp\nPeso Operativo: 20.400 kg\nCapacidad Balde: 1,0 m³"
             },
             {
-              "title": "Camión\nTolva 4848",
+              "title": "Camión Tolva 4848",
               "eyebrow": "48 TON",
               "description": "Tracción 8x4 para transporte de tierra, áridos y escombros.",
               "variant": "machine",

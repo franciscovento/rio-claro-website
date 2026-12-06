@@ -157,7 +157,7 @@ function renderSection(section: SectionData, index: number) {
     const logos = items.some((item) => item.imageSrc) ? items : isClients ? clientLogos : items;
     return (
       <Block key={index} id={id}>
-        <Section>
+        <Section width="wide">
           <LogoRow heading={section.heading as string} items={logos} />
         </Section>
       </Block>

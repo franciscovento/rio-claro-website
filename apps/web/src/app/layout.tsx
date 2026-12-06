@@ -13,7 +13,7 @@ const display = Barlow_Condensed({
 
 const caption = Barlow({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "900"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--font-caption",
   display: "swap",
 });

@@ -33,7 +33,7 @@ export function Reveal({ children, immediate = false }: { children: ReactNode; i
   }, [immediate]);
 
   return (
-    <div ref={ref} className={shown ? styles.revealed : styles.pending}>
+    <div ref={ref} className={immediate ? undefined : shown ? styles.revealed : styles.pending}>
       {children}
     </div>
   );

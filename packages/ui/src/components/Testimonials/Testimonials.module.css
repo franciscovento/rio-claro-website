@@ -60,7 +60,9 @@
 .stars svg {
   width: 1.375rem;
   height: 1.375rem;
-  fill: #ee5b27;
+  fill: none;
+  stroke: #ee5b27;
+  stroke-width: 1.6;
 }
 
 .card blockquote {
