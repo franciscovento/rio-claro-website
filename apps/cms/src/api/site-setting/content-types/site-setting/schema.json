@@ -44,6 +44,14 @@
       "type": "string",
       "default": "+56 9 0000 0000"
     },
+    "email": {
+      "type": "string",
+      "default": "contacto@rioclaromaquinarias.cl"
+    },
+    "address": {
+      "type": "string",
+      "default": "Monseñor Francisco Valdés Subercaseaux N°40, Villarrica"
+    },
     "whatsappNumber": {
       "type": "string",
       "default": "56900000000",

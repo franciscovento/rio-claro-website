@@ -13,14 +13,9 @@
   text-decoration: none;
   cursor: pointer;
   transition:
-    background-color 160ms var(--rc-ease),
-    color 160ms var(--rc-ease),
-    border-color 160ms var(--rc-ease),
-    transform 160ms var(--rc-ease);
-}
-
-.button:hover {
-  transform: translateX(2px);
+    background-color 420ms ease,
+    color 420ms ease,
+    border-color 420ms ease;
 }
 
 .sm {
@@ -52,7 +47,8 @@
 }
 
 .secondary:hover {
-  background: var(--rc-white);
+  background: #d9d4c8;
+  border-color: #d9d4c8;
   color: var(--rc-azul);
 }
 
@@ -63,7 +59,8 @@
 }
 
 .ghost:hover {
-  background: var(--rc-azul);
+  background: #0c1824;
+  border-color: #0c1824;
   color: var(--rc-blanco);
 }
 
@@ -73,8 +70,8 @@
 }
 
 .inverse:hover {
-  background: var(--rc-naranjo);
-  color: var(--rc-white);
+  background: #ddd8ce;
+  color: var(--rc-azul);
 }
 
 .navy {
@@ -83,7 +80,7 @@
 }
 
 .navy:hover {
-  background: var(--rc-azul-soft);
+  background: #0c1824;
 }
 
 .lima {
@@ -92,7 +89,7 @@
 }
 
 .lima:hover {
-  background: #78ad32;
+  background: #5e8d1c;
   color: var(--rc-azul);
 }
 
@@ -103,5 +100,5 @@
 }
 
 .link:hover {
-  color: var(--rc-naranjo);
+  filter: brightness(0.72);
 }

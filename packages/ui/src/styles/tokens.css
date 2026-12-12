@@ -9,7 +9,7 @@
 :root {
   /* Color — paleta corporativa */
   --rc-naranjo: #f05a28;
-  --rc-naranjo-hover: #d64c1f;
+  --rc-naranjo-hover: #c13c10;
   --rc-azul: #172a3a;
   --rc-lima: #8cc63f;
   --rc-blanco: #f3f2ed;
@@ -43,7 +43,10 @@
   --rc-size-h5: 1.375rem;
   --rc-size-h4: 1.75rem;
   --rc-size-h3: 2.25rem;
-  --rc-size-h2: 3rem;
+  /* Servicios page sets the shared section / hero title: 48px on 55px. */
+  --rc-section-title: 3rem;
+  --rc-section-title-leading: 3.4375rem;
+  --rc-size-h2: var(--rc-section-title);
   --rc-size-h1: 4.25rem;
   --rc-size-display: 5.5rem;
 
@@ -81,13 +84,18 @@
 @media (max-width: 900px) {
   :root {
     --rc-header-height: 7rem;
+    --rc-section-title: 2.4rem;
+    --rc-section-title-leading: 2.7rem;
+    --rc-size-h2: var(--rc-section-title);
   }
 }
 
 @media (max-width: 768px) {
   :root {
+    --rc-section-title: 2.1rem;
+    --rc-section-title-leading: 2.4rem;
     --rc-size-h1: 2.75rem;
-    --rc-size-h2: 2.125rem;
+    --rc-size-h2: var(--rc-section-title);
     --rc-size-h3: 1.75rem;
     --rc-size-display: 3.25rem;
     --rc-header-height: 7rem;

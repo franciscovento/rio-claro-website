@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Heading } from "../Heading/Heading";
 import styles from "./LogoRow.module.css";
 
@@ -13,6 +13,8 @@ export type LogoRowProps = {
   id?: string;
   heading?: string;
   items: LogoItem[];
+  /** Continuous looping strip. Off restores the static row. */
+  carousel?: boolean;
 };
 
 function applyOpticalHeight(img: HTMLImageElement) {
@@ -42,7 +44,39 @@ function OpticalLogo({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-export function LogoRow({ id, heading, items }: LogoRowProps) {
+function LogoMark({ item }: { item: LogoItem }) {
+  return item.imageSrc ? <OpticalLogo src={item.imageSrc} alt={item.label} /> : item.label;
+}
+
+function LogoCarousel({ items }: { items: LogoItem[] }) {
+  const loop = [...items, ...items];
+
+  return (
+    <div className={styles.viewport}>
+      <ul className={styles.track}>
+        {loop.map((item, index) => (
+          <li key={`${item.label}-${index}`}>
+            <LogoMark item={item} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function LogoRow({ id, heading, items, carousel = false }: LogoRowProps) {
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => setReduced(media.matches);
+    apply();
+    media.addEventListener("change", apply);
+    return () => media.removeEventListener("change", apply);
+  }, []);
+
+  const showCarousel = carousel && items.length > 1 && !reduced;
+
   return (
     <div id={id} className={styles.wrap}>
       {heading ? (
@@ -50,17 +84,17 @@ export function LogoRow({ id, heading, items }: LogoRowProps) {
           {heading}
         </Heading>
       ) : null}
-      <ul>
-        {items.map((item) => (
-          <li key={item.label}>
-            {item.imageSrc ? (
-              <OpticalLogo src={item.imageSrc} alt={item.label} />
-            ) : (
-              item.label
-            )}
-          </li>
-        ))}
-      </ul>
+      {showCarousel ? (
+        <LogoCarousel items={items} />
+      ) : (
+        <ul data-stagger="">
+          {items.map((item) => (
+            <li key={item.label}>
+              <LogoMark item={item} />
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

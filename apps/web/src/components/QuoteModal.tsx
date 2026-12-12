@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { Logo } from "@rio-claro/ui";
 import type { SiteSetting } from "../lib/strapi";
+import { formatPhone } from "../lib/phone";
 import { quoteMessage, whatsappHref, type QuoteDraft } from "../lib/whatsapp";
 import styles from "./modals.module.css";
 
@@ -131,7 +132,7 @@ export function QuoteModal({
             <p className={styles.hint}>
               ¿Necesitas respuesta inmediata?{" "}
               <a className={styles.direct} href={direct} target="_blank" rel="noreferrer">
-                {settings.phone || "+56 9 0000 0000"}
+                {formatPhone(settings.phone)}
               </a>
             </p>
             <button className="rc-send" type="submit">

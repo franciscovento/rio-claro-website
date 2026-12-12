@@ -18,7 +18,8 @@
 }
 
 .h2 {
-  font-size: var(--rc-size-h2);
+  font-size: var(--rc-section-title);
+  line-height: var(--rc-section-title-leading);
 }
 
 .h3 {

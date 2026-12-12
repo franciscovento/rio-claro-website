@@ -17,6 +17,7 @@ export function Reveal({ children, immediate = false }: { children: ReactNode; i
       return;
     }
 
+    const narrow = window.matchMedia("(max-width: 800px)").matches;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
@@ -24,9 +25,12 @@ export function Reveal({ children, immediate = false }: { children: ReactNode; i
           observer.disconnect();
         }
       },
-      // Tall mobile sections (e.g. case photo grids) never reach a high
-      // intersection ratio — trigger as soon as any part enters the viewport.
-      { threshold: 0, rootMargin: "0px 0px -8% 0px" },
+      {
+        threshold: 0,
+        // On a phone, wait until the block sits higher in the screen so the
+        // cascade is visible instead of firing at the bottom edge.
+        rootMargin: narrow ? "0px 0px -36% 0px" : "0px 0px -8% 0px",
+      },
     );
     observer.observe(node);
     return () => observer.disconnect();

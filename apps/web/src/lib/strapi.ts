@@ -12,6 +12,8 @@ export type SiteSetting = {
   siteName: string;
   tagline?: string | null;
   phone?: string | null;
+  email?: string | null;
+  address?: string | null;
   whatsappNumber?: string | null;
   whatsappMessage?: string | null;
   footerSummary?: string | null;

@@ -98,14 +98,29 @@ export function Hero({
           <Heading as="h1" size="h1" tone="blanco" accent={accentTitle}>
             {title.split("\n").map((line, lineIndex) => (
               <span key={`${lineIndex}-${line}`}>
-                {lineIndex > 0 ? <br /> : null}
-                {line.split(/(\*\*[^*]+\*\*)/g).map((part, partIndex) =>
-                  part.startsWith("**") ? (
-                    <strong key={`${lineIndex}-${partIndex}`}>{part.slice(2, -2)}</strong>
-                  ) : (
-                    part
-                  ),
-                )}
+                {lineIndex > 0 ? (
+                  <>
+                    {" "}
+                    <br className={styles.deskBreak} />
+                  </>
+                ) : null}
+                {line.split("||").map((chunk, chunkIndex) => (
+                  <span key={`${lineIndex}-${chunkIndex}`}>
+                    {chunkIndex > 0 ? (
+                      <>
+                        {" "}
+                        <br className={styles.mobileBreak} />
+                      </>
+                    ) : null}
+                    {chunk.split(/(\*\*[^*]+\*\*)/g).map((part, partIndex) =>
+                      part.startsWith("**") ? (
+                        <strong key={`${lineIndex}-${chunkIndex}-${partIndex}`}>{part.slice(2, -2)}</strong>
+                      ) : (
+                        part
+                      ),
+                    )}
+                  </span>
+                ))}
               </span>
             ))}
           </Heading>

@@ -9,9 +9,9 @@
 
 .wrap.wrap :global(h2) {
   font-family: var(--rc-font-caption);
-  font-size: 2.25rem;
+  font-size: var(--rc-section-title);
   font-weight: 500;
-  line-height: 2.75rem;
+  line-height: var(--rc-section-title-leading);
   letter-spacing: 0;
   color: #000;
 }
@@ -38,7 +38,13 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--rc-azul);
-  opacity: 1;
+  transition: transform 420ms ease;
+}
+
+.wrap li:hover {
+  position: relative;
+  z-index: 2;
+  transform: scale(1.14);
 }
 
 .wrap img {
@@ -47,7 +53,60 @@
   width: auto;
   max-width: 14rem;
   object-fit: contain;
-  opacity: 1;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  height: 6.75rem;
+  overflow: hidden;
+}
+
+.wrap .track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  height: 100%;
+  width: max-content;
+  gap: 0;
+  animation: logo-marquee 42s linear infinite;
+}
+
+.viewport:hover .track {
+  animation-play-state: paused;
+}
+
+@keyframes logo-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.wrap .track li {
+  box-sizing: border-box;
+  flex: 0 0 13.5rem;
+  width: 13.5rem;
+  padding-inline: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap .track {
+    animation: none;
+  }
+
+  .wrap li,
+  .wrap li:hover {
+    transition: none;
+    transform: none;
+  }
 }
 
 @media (max-width: 1100px) {
@@ -59,15 +118,25 @@
 }
 
 @media (max-width: 760px) {
-  .wrap ul {
+  .wrap ul:not(.track) {
     flex-direction: column;
     align-items: center;
     gap: 2rem;
   }
 
-  .wrap img {
+  .wrap ul:not(.track) img {
     height: auto;
     max-height: 5rem;
     max-width: 13.5rem;
+  }
+
+  .wrap .track {
+    gap: 2.75rem;
+  }
+
+  .wrap .track li {
+    flex: 0 0 auto;
+    width: auto;
+    padding-inline: 0;
   }
 }

@@ -27,6 +27,12 @@
   stroke-linejoin: round;
 }
 
+@media (max-width: 900px) {
+  .strokeWhite {
+    stroke-width: 9;
+  }
+}
+
 .strokeGrafito {
   stroke: var(--rc-grafito);
 }

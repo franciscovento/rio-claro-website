@@ -1,14 +1,48 @@
 .footer {
+  position: relative;
+  overflow: hidden;
   background: var(--rc-azul);
   color: var(--rc-blanco);
   padding-top: var(--rc-space-8);
 }
 
+.mark {
+  position: absolute;
+  right: -3%;
+  top: 6%;
+  z-index: 0;
+  width: min(28rem, 42vw);
+  color: #e1e1e0;
+  opacity: 0.1;
+}
+
 .grid {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: 1.4fr 0.7fr 0.9fr 0.8fr;
+  grid-template-columns: auto minmax(2rem, 1fr) auto auto;
+  align-items: start;
   gap: var(--rc-space-6);
   padding-bottom: var(--rc-space-7);
+}
+
+.services {
+  display: none;
+}
+
+.brand {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.links {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.contact {
+  grid-column: 4;
+  justify-self: end;
 }
 
 .brand p,
@@ -43,8 +77,23 @@
 }
 
 .phone {
+  display: block;
   font-family: var(--rc-font-data);
   letter-spacing: 0.04em;
+}
+
+.grid a.email {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--rc-lima);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.tagline {
+  display: inline;
 }
 
 .social {
@@ -78,6 +127,8 @@
 }
 
 .legal {
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   gap: 1rem;
@@ -93,11 +144,39 @@
 }
 
 @media (max-width: 800px) {
+  .mark {
+    top: 4.75rem;
+    right: -2.4rem;
+    width: 8.25rem;
+  }
+
   .grid {
     grid-template-columns: 1fr 1fr;
   }
 
   .brand {
     grid-column: 1 / -1;
+  }
+
+  .brand p {
+    max-width: calc(100% - 7.5rem);
+  }
+
+  .tagline {
+    display: none;
+  }
+
+  .links {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .contact {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .email {
+    font-size: 1rem;
   }
 }

@@ -8,8 +8,8 @@
 
 .sectionTitle.sectionTitle {
   font-family: var(--rc-font-caption);
-  font-size: 2.25rem;
-  line-height: 2.25rem;
+  font-size: var(--rc-section-title);
+  line-height: var(--rc-section-title-leading);
   font-weight: 700;
   letter-spacing: 0;
   text-transform: uppercase;

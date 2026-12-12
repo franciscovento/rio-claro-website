@@ -27,6 +27,7 @@ button.rc-send {
   text-transform: uppercase;
   padding: 0.9rem 1.4rem;
   border-radius: var(--rc-radius-button);
+  transition: background-color 420ms ease;
 }
 
 button.rc-send:hover {

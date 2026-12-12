@@ -1,4 +1,5 @@
 import type { NavItem } from "../../lib/types";
+import { BrandMark } from "../BrandMark/BrandMark";
 import { Container } from "../Container/Container";
 import { Logo } from "../Logo/Logo";
 import styles from "./Footer.module.css";
@@ -7,6 +8,7 @@ export type FooterProps = {
   summary?: string;
   phone?: string;
   phoneHref?: string;
+  email?: string;
   navItems?: NavItem[];
   serviceLinks?: NavItem[];
   socialLinks?: NavItem[];
@@ -53,18 +55,29 @@ export function Footer({
   summary = "Soluciones de movimiento de tierra, infraestructura y arriendo de maquinaria pesada para un desarrollo más sostenible. La transformación nunca se detiene.",
   phone = "+56 9 0000 0000",
   phoneHref = "#cotizar",
+  email = "contacto@rioclaromaquinarias.cl",
   navItems = [],
   serviceLinks = [],
   socialLinks = [],
 }: FooterProps) {
   return (
     <footer className={styles.footer}>
+      <BrandMark className={styles.mark} />
       <Container width="wide" className={styles.grid}>
         <div className={styles.brand}>
           <Logo tone="light" />
-          <p>{summary}</p>
+          <p>
+            {summary.includes("La transformación nunca se detiene") ? (
+              <>
+                {summary.replace(/La transformación nunca se detiene\.?/, "").trim()}{" "}
+                <span className={styles.tagline}>La transformación nunca se detiene.</span>
+              </>
+            ) : (
+              summary
+            )}
+          </p>
         </div>
-        <nav aria-label="Pie de página">
+        <nav className={styles.links} aria-label="Pie de página">
           <ul>
             {navItems.map((item) => (
               <li key={item.href}>
@@ -73,7 +86,7 @@ export function Footer({
             ))}
           </ul>
         </nav>
-        <nav aria-label="Servicios">
+        <nav className={styles.services} aria-label="Servicios">
           <ul>
             {serviceLinks.map((item) => (
               <li key={item.href + item.label}>
@@ -86,6 +99,16 @@ export function Footer({
           <p className={styles.label}>Contacto</p>
           <a className={styles.phone} href={phoneHref}>
             {phone}
+          </a>
+          <a className={styles.email} href={`mailto:${email}`}>
+            {email.includes("@") ? (
+              <>
+                {email.slice(0, email.indexOf("@"))}
+                <wbr />@{email.slice(email.indexOf("@") + 1)}
+              </>
+            ) : (
+              email
+            )}
           </a>
           <p className={styles.note}>¡Síguenos en las redes!</p>
           <div className={styles.social}>

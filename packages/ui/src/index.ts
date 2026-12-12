@@ -56,6 +56,9 @@ export type { LogoProps } from "./components/Logo/Logo";
 export { Footer } from "./components/Footer/Footer";
 export type { FooterProps } from "./components/Footer/Footer";
 
+export { BrandMark } from "./components/BrandMark/BrandMark";
+export type { BrandMarkProps } from "./components/BrandMark/BrandMark";
+
 export { StatRow } from "./components/StatRow/StatRow";
 export type { StatRowProps, StatItem } from "./components/StatRow/StatRow";
 

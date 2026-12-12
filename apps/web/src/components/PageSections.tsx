@@ -5,6 +5,7 @@ import {
   CardScroller,
   CaseList,
   type CaseItem,
+  Container,
   FeatureList,
   Heading,
   Hero,
@@ -20,7 +21,8 @@ import {
   type Cta,
   type SectionTone,
 } from "@rio-claro/ui";
-import type { Page } from "../lib/strapi";
+import { logoCarouselEnabled } from "../lib/flags";
+import type { Page, SiteSetting } from "../lib/strapi";
 import { ContactBand } from "./ContactBand";
 import { Reveal } from "./Reveal";
 import { YouTubeEmbed } from "./YouTubeEmbed";
@@ -93,7 +95,7 @@ function Block({ id, children }: { id?: string; children: ReactNode }) {
   );
 }
 
-function renderSection(section: SectionData, index: number) {
+function renderSection(section: SectionData, index: number, settings?: SiteSetting) {
   const id = section.anchor;
 
   if (section.__component === "sections.hero") {
@@ -158,7 +160,7 @@ function renderSection(section: SectionData, index: number) {
     return (
       <Block key={index} id={id}>
         <Section width="wide">
-          <LogoRow heading={section.heading as string} items={logos} />
+          <LogoRow heading={section.heading as string} items={logos} carousel={logoCarouselEnabled} />
         </Section>
       </Block>
     );
@@ -648,58 +650,87 @@ function renderSection(section: SectionData, index: number) {
     const heading = String(section.heading || "");
     const ejecucion = section.anchor === "ejecucion";
     const nivel = section.anchor === "nivel";
+    const questionCta =
+      section.anchor === "cierre" ||
+      section.anchor === "nivel" ||
+      section.anchor === "contacto" ||
+      Boolean(section.accentTitle);
     const preFooter =
       section.anchor === "cierre" || section.anchor === "nivel" || Boolean(section.accentTitle);
     const sectionClass = [
       ejecucion ? styles.ctaEjecucion : "",
-      preFooter ? styles.ctaPreFooter : "",
+      preFooter || section.anchor === "contacto" ? styles.ctaPreFooter : "",
       nivel ? styles.ctaNivel : "",
     ]
       .filter(Boolean)
       .join(" ");
     return (
       <Block key={index} id={id}>
-        <Section tone={tone} className={sectionClass || undefined}>
-          <div className={`${styles.stack} ${styles.center}`}>
-            <Heading
-              as="h2"
-              size={section.accentTitle || heading.length > 80 ? "h3" : "h2"}
-              tone={onDark ? "blanco" : section.accentTitle ? "azul" : "grafito"}
-              accent={section.accentTitle as string}
-              className={
-                onDark
-                  ? styles.navyBanner
-                  : section.accentTitle
-                    ? styles.bannerTitle
-                    : section.anchor === "contacto"
-                      ? styles.ctaDisplay
-                      : section.anchor === "cierre"
-                        ? styles.ctaMedium
-                        : ejecucion
-                          ? styles.ctaSentence
-                          : undefined
-              }
-            >
-              {heading}
-            </Heading>
-            {section.description ? (
-              <Text
-                className={section.anchor === "contacto" || section.anchor === "cierre" ? styles.ctaLead : undefined}
-                tone={onDark ? "blanco" : undefined}
+        <Section tone={tone} className={sectionClass || undefined} contained={!questionCta}>
+          {questionCta ? (
+            <Container width="default">
+              <div className={`${styles.stack} ${styles.center}`}>
+                <Heading
+                  as="h2"
+                  size={section.accentTitle || heading.length > 80 ? "h3" : "h2"}
+                  tone={onDark ? "blanco" : section.accentTitle ? "azul" : "grafito"}
+                  accent={section.accentTitle as string}
+                  className={
+                    onDark
+                      ? styles.navyBanner
+                      : section.accentTitle
+                        ? styles.bannerTitle
+                        : section.anchor === "contacto"
+                          ? styles.ctaDisplay
+                          : section.anchor === "cierre"
+                            ? styles.ctaMedium
+                            : undefined
+                  }
+                >
+                  {heading}
+                </Heading>
+                {section.description ? (
+                  <Text
+                    className={
+                      section.anchor === "contacto" || section.anchor === "cierre" ? styles.ctaLead : undefined
+                    }
+                    tone={onDark ? "blanco" : undefined}
+                  >
+                    {String(section.description)}
+                  </Text>
+                ) : null}
+                {section.anchor === "contacto" ? (
+                  <ContactBand
+                    phone={settings?.phone}
+                    whatsappNumber={settings?.whatsappNumber}
+                    whatsappMessage={settings?.whatsappMessage}
+                    address={settings?.address}
+                  />
+                ) : (
+                  <Ctas
+                    className={section.anchor === "cierre" ? styles.ctaWide : undefined}
+                    cta={section.cta as CtaData}
+                    secondary={section.secondaryCta as CtaData}
+                  />
+                )}
+              </div>
+            </Container>
+          ) : (
+            <div className={`${styles.stack} ${styles.center}`}>
+              <Heading
+                as="h2"
+                size={heading.length > 80 ? "h3" : "h2"}
+                tone={onDark ? "blanco" : "grafito"}
+                className={onDark ? styles.navyBanner : ejecucion ? styles.ctaSentence : undefined}
               >
-                {String(section.description)}
-              </Text>
-            ) : null}
-            {section.anchor === "contacto" ? (
-              <ContactBand />
-            ) : (
-              <Ctas
-                className={section.anchor === "cierre" ? styles.ctaWide : undefined}
-                cta={section.cta as CtaData}
-                secondary={section.secondaryCta as CtaData}
-              />
-            )}
-          </div>
+                {heading}
+              </Heading>
+              {section.description ? (
+                <Text tone={onDark ? "blanco" : undefined}>{String(section.description)}</Text>
+              ) : null}
+              <Ctas cta={section.cta as CtaData} secondary={section.secondaryCta as CtaData} />
+            </div>
+          )}
         </Section>
       </Block>
     );
@@ -708,13 +739,13 @@ function renderSection(section: SectionData, index: number) {
   return null;
 }
 
-export function PageSections({ page }: { page: Page }) {
+export function PageSections({ page, settings }: { page: Page; settings?: SiteSetting }) {
   const sections = (page.sections || []) as SectionData[];
   return (
     <>
       {sections.map((section, index) => (
         <Reveal key={`${section.__component}-${index}`} immediate={index === 0}>
-          {renderSection(section, index)}
+          {renderSection(section, index, settings)}
         </Reveal>
       ))}
     </>

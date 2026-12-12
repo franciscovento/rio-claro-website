@@ -18,7 +18,8 @@
   margin: 0 auto 2.5rem;
   text-align: center;
   font-family: var(--rc-font-display);
-  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-size: var(--rc-section-title);
+  line-height: var(--rc-section-title-leading);
   font-weight: var(--rc-weight-bold);
   letter-spacing: -0.02em;
 }
@@ -104,8 +105,8 @@
 
 .metric .heading {
   font-family: var(--rc-font-caption);
-  font-size: 2.25rem;
-  line-height: 2.25rem;
+  font-size: var(--rc-section-title);
+  line-height: var(--rc-section-title-leading);
   letter-spacing: 0;
   color: var(--rc-azul);
 }

@@ -24,15 +24,15 @@
 }
 
 .headingSection.headingSection.headingSection {
-  font-size: 2.25rem;
-  line-height: 2.25rem;
+  font-size: var(--rc-section-title);
+  line-height: var(--rc-section-title-leading);
 }
 
 .headingDisplay.headingDisplay.headingDisplay,
 .introLead.introLead.introLead {
   margin: 0;
-  font-size: 3rem;
-  line-height: 3.4375rem;
+  font-size: var(--rc-section-title);
+  line-height: var(--rc-section-title-leading);
 }
 
 .headingDisplay.headingDisplay.headingDisplay {
@@ -132,16 +132,10 @@
     line-height: 1.45rem;
   }
 
-  .headingDisplay.headingDisplay.headingDisplay {
-    font-size: 2.1rem;
-    line-height: 2.35rem;
+  .headingDisplay.headingDisplay.headingDisplay,
+  .headingSection.headingSection.headingSection,
+  .introLead.introLead.introLead {
     font-weight: 500;
-  }
-
-  .headingSection.headingSection.headingSection {
-    font-size: 1.85rem;
-    line-height: 2.1rem;
-    font-weight: 400;
   }
 
   .two,

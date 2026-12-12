@@ -5,6 +5,7 @@ import type { MouseEvent, ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { Footer, Header } from "@rio-claro/ui";
 import type { SiteSetting } from "../lib/strapi";
+import { formatPhone, phoneTelHref } from "../lib/phone";
 import { whatsappHref } from "../lib/whatsapp";
 import { FichaModal, type Ficha } from "./FichaModal";
 import { WhatsAppFloat } from "./WhatsAppFloat";
@@ -60,8 +61,9 @@ export function SiteShell({
       <main>{children}</main>
       <Footer
         summary={settings.footerSummary || undefined}
-        phone={settings.phone || undefined}
-        phoneHref={settings.phone ? `tel:${settings.phone.replace(/\s/g, "")}` : "#cotizar"}
+        phone={formatPhone(settings.phone)}
+        phoneHref={phoneTelHref(settings.phone)}
+        email={settings.email || "contacto@rioclaromaquinarias.cl"}
         navItems={settings.navItems}
         serviceLinks={settings.serviceLinks}
         socialLinks={settings.socialLinks}

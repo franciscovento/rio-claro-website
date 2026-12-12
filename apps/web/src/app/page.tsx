@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageSections } from "../components/PageSections";
-import { getPageBySlug } from "../lib/strapi";
+import { getPageBySlug, getSiteSetting } from "../lib/strapi";
 
 export const metadata: Metadata = {
   title: "Inicio",
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const page = await getPageBySlug("inicio");
+  const [page, settings] = await Promise.all([getPageBySlug("inicio"), getSiteSetting()]);
   if (!page) return null;
-  return <PageSections page={page} />;
+  return <PageSections page={page} settings={settings} />;
 }

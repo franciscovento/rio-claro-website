@@ -3,6 +3,8 @@
     "siteName": "Río Claro",
     "tagline": "Territorio · Trabajo · Progreso",
     "phone": "+56 9 9600 0497",
+    "email": "contacto@rioclaromaquinarias.cl",
+    "address": "Monseñor Francisco Valdés Subercaseaux N°40, Villarrica",
     "whatsappNumber": "56996000497",
     "whatsappMessage": "Hola Río Claro Maquinarias, quiero cotizar un proyecto.",
     "footerSummary": "Soluciones de movimiento de tierra, infraestructura y arriendo de maquinaria pesada para un desarrollo más sostenible. La transformación nunca se detiene.",
@@ -107,7 +109,7 @@
         {
           "__component": "sections.hero",
           "anchor": "aliados",
-          "title": "**Aliados** estratégicos en terreno\npara cada etapa de tu **proyecto.**",
+          "title": "**Aliados** estratégicos||en terreno\npara cada||etapa de tu **proyecto.**",
           "imageSrc": "/media/hero-aliados-poster.jpg",
           "imageAlt": "Excavadora abriendo una zanja en una ladera",
           "videoSrc": "/media/hero-aliados.mp4",
@@ -169,15 +171,15 @@
           "cta": { "label": "Solicitar cotización rápida", "href": "#cotizar", "variant": "primary" },
           "cards": [
             {
-              "title": "CAT 320D2L",
+              "title": "CAT 320GC",
               "eyebrow": "Servicio",
-              "description": "Alta fuerza de excavación para fundaciones y obras exigentes.",
+              "description": "Confiabilidad y bajo consumo para excavación y carguío en obra.",
               "variant": "machine",
-              "imageSrc": "/media/machine-320d.png",
-              "imageAlt": "Excavadora CAT 320D2L en una plataforma de obra",
+              "imageSrc": "/media/machine-320gc.png",
+              "imageAlt": "Excavadora CAT 320GC",
               "actionLabel": "Ver ficha técnica",
               "ficha": true,
-              "specs": "Potencia Bruta: 109 kW / 146 hp\nPeso Operativo: 21.700 kg\nCapacidad Balde: 1,0 a 1,4 m³"
+              "specs": "Potencia Bruta: 107 kW / 143 hp\nPeso Operativo: 20.400 kg\nCapacidad Balde: 1,0 m³"
             },
             {
               "title": "Camión Tolva 4848",
@@ -211,8 +213,8 @@
           "__component": "sections.hero",
           "layout": "stage",
           "kicker": "Soluciones integrales",
-          "title": "**Movemos** la tierra que\nsostiene **grandes proyectos.**",
-          "description": "Ofrecemos soluciones operativas a gran escala con una\nflota moderna y personal altamente calificado en terreno.",
+          "title": "**Movemos** la tierra||que\nsostiene||grandes **proyectos.**",
+          "description": "Soluciones operativas a gran escala, con flota moderna y personal calificado.",
           "cta": null,
           "imageSrc": "/media/hero-servicios-poster.jpg",
           "imageAlt": "Excavadora CAT cargando un camión tolva",
@@ -283,7 +285,7 @@
           "__component": "sections.hero",
           "anchor": "gran-escala",
           "layout": "frame",
-          "title": "Proyectos de **gran escala** con\nel **respaldo** que tu obra exige.",
+          "title": "Proyectos de||**gran escala**||con\nel **respaldo**||que tu obra||exige.",
           "imageSrc": "/media/gran-escala.jpg",
           "imageAlt": "Excavadora cargando un camión tolva frente a un conjunto de casas",
           "showTrajectories": false,
@@ -369,18 +371,6 @@
           "cta": null
         },
         {
-          "__component": "sections.split",
-          "anchor": "celebracion",
-          "tone": "navy",
-          "heading": "10 años construyendo\nconfianza y solidez.",
-          "body": "De la planificación a la entrega final, una mirada a nuestra historia, nuestra capacidad operativa y el estándar de calidad que define a Río Claro.",
-          "youtubeId": "eiUOrtwsn3U",
-          "youtubeStart": 2,
-          "imageSrc": "/media/nosotros-video-poster.jpg",
-          "imageAlt": "Video de celebración de 10 años de Río Claro",
-          "imageSide": "right"
-        },
-        {
           "__component": "sections.steps",
           "anchor": "trayectoria",
           "kicker": "Trayectoria verificable",
@@ -392,7 +382,7 @@
         {
           "__component": "sections.hero",
           "layout": "frame",
-          "title": "Proyectos de **gran escala** con\nel **respaldo** que tu obra exige.",
+          "title": "Proyectos de||**gran escala**||con\nel **respaldo**||que tu obra||exige.",
           "imageSrc": "/media/nosotros-faena.jpg",
           "imageAlt": "Camiones tolva y excavadora trabajando en una faena",
           "showTrajectories": false,
@@ -427,6 +417,18 @@
           ]
         },
         {
+          "__component": "sections.split",
+          "anchor": "celebracion",
+          "tone": "navy",
+          "heading": "10 años construyendo\nconfianza y solidez.",
+          "body": "De la planificación a la entrega final, una mirada a nuestra historia, nuestra capacidad operativa y el estándar de calidad que define a Río Claro.",
+          "youtubeId": "eiUOrtwsn3U",
+          "youtubeStart": 2,
+          "imageSrc": "/media/nosotros-video-poster.jpg",
+          "imageAlt": "Video de celebración de 10 años de Río Claro",
+          "imageSide": "right"
+        },
+        {
           "__component": "sections.card-grid",
           "anchor": "mision",
           "tone": "light",
@@ -442,12 +444,12 @@
               "imageAlt": "Colaborador de Río Claro trabajando en notebook"
             },
             {
-              "imageSrc": "/media/nosotros-team-3.jpg",
-              "imageAlt": "Colaboradora de Río Claro saludando desde la oficina"
+              "imageSrc": "/media/nosotros-team-operator.jpg",
+              "imageAlt": "Operador junto a camión de la flota Río Claro"
             },
             {
-              "imageSrc": "/media/nosotros-team-4.jpg",
-              "imageAlt": "Operador junto a camión de la flota Río Claro"
+              "imageSrc": "/media/nosotros-team-3.jpg",
+              "imageAlt": "Colaboradora de Río Claro saludando desde la oficina"
             }
           ],
           "cards": [
@@ -547,7 +549,7 @@
           "items": [
             {
               "index": "01",
-              "title": "Palguín 43 (Pucón) / Miradores\nEl Volcán (Villarrica).",
+              "title": "Palguín 43 (Pucón) / Miradores El Volcán (Villarrica).",
               "body": "Ejecución integral de fundaciones, redes de drenaje, alcantarillado y movimiento de tierra para edificios residenciales en Pucón y Villarrica.",
               "photos": [
                 { "imageSrc": "/media/obra-01-a.jpg", "imageAlt": "Excavadoras junto a un edificio en construcción" },
@@ -562,7 +564,7 @@
             },
             {
               "index": "02",
-              "title": "Constructora El Bosque (Proyectos:\nParque Andino y Tierra Nativa)",
+              "title": "Constructora El Bosque (Proyectos: Parque Andino y Tierra Nativa)",
               "body": "Ejecución integral de fundaciones, redes de drenaje, alcantarillado y movimiento de tierra para edificios residenciales en Pucón y Villarrica.",
               "photos": [
                 { "imageSrc": "/media/obra-02-a.jpg", "imageAlt": "Vista aérea de fundaciones en la zona lacustre" },
@@ -577,7 +579,7 @@
             },
             {
               "index": "03",
-              "title": "Constructora Sepco (Proyecto:\nVillas Sociales DS19 — Serviu)",
+              "title": "Constructora Sepco (Proyecto: Villas Sociales DS19 — Serviu)",
               "body": "Ejecución integral de fundaciones, redes de drenaje, alcantarillado y movimiento de tierra para edificios residenciales en Pucón y Villarrica.",
               "photos": [
                 { "imageSrc": "/media/obra-03-a.jpg", "imageAlt": "Excavadora en una faena de gran escala" },
@@ -592,7 +594,7 @@
             },
             {
               "index": "04",
-              "title": "Grupo Alerce (Proyecto:\nParque Pucón Oriente)",
+              "title": "Grupo Alerce (Proyecto: Parque Pucón Oriente)",
               "body": "Ejecución integral de fundaciones, redes de drenaje, alcantarillado y movimiento de tierra para edificios residenciales en Pucón y Villarrica.",
               "photos": [
                 { "imageSrc": "/media/obra-04-a.jpg", "imageAlt": "Excavación junto a edificios residenciales" },
@@ -607,7 +609,7 @@
             },
             {
               "index": "05",
-              "title": "Inmobiliaria Vanguard / Grupo Plaenge\n(Proyecto: Condominio Floresta)",
+              "title": "Inmobiliaria Vanguard / Grupo Plaenge \n(Proyecto: Condominio Floresta)",
               "body": "Ejecución integral de fundaciones, redes de drenaje, alcantarillado y movimiento de tierra para edificios residenciales en Pucón y Villarrica.",
               "photos": [
                 { "imageSrc": "/media/obra-05-a.jpg", "imageAlt": "Habilitación de suelo para un condominio" },
@@ -816,7 +818,7 @@
           "heading": "Llevemos tu obra al siguiente nivel con la precisión técnica que necesitas.",
           "tone": "navy",
           "cta": { "label": "Cotizar equipo", "href": "#cotizar", "variant": "primary" },
-          "secondaryCta": { "label": "Explorar servicios", "href": "/servicios", "variant": "inverse" }
+          "secondaryCta": { "label": "Explorar servicios", "href": "/servicios", "variant": "secondary" }
         }
       ]
     }

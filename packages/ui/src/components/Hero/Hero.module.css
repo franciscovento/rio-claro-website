@@ -56,11 +56,19 @@
   opacity: 0.94;
 }
 
+.deskBreak {
+  display: inline;
+}
+
+.mobileBreak {
+  display: none;
+}
+
 .content :global(h1) {
   max-width: 54rem;
-  font-size: clamp(2.7rem, 5.67vw, 5.1rem);
+  font-size: var(--rc-section-title);
   font-weight: var(--rc-weight-bold);
-  line-height: 0.86;
+  line-height: var(--rc-section-title-leading);
   letter-spacing: 0;
   text-transform: uppercase;
   text-wrap: wrap;
@@ -126,9 +134,9 @@
 .portfolio .content :global(h1) {
   max-width: 60.5rem;
   font-family: var(--rc-font-caption);
-  font-size: 4rem;
+  font-size: var(--rc-section-title);
   font-weight: 700;
-  line-height: 4.375rem;
+  line-height: var(--rc-section-title-leading);
   letter-spacing: 0;
   text-transform: uppercase;
 }
@@ -182,9 +190,9 @@
 .stage .content :global(h1) {
   max-width: 51.5rem;
   font-family: var(--rc-font-caption);
-  font-size: 4rem;
+  font-size: var(--rc-section-title);
   font-weight: 700;
-  line-height: 4.375rem;
+  line-height: var(--rc-section-title-leading);
   letter-spacing: 0;
 }
 
@@ -243,9 +251,9 @@
 .stageTall .content :global(h1) {
   max-width: 51.5rem;
   font-family: var(--rc-font-caption);
-  font-size: 3rem;
+  font-size: var(--rc-section-title);
   font-weight: 500;
-  line-height: 3.4375rem;
+  line-height: var(--rc-section-title-leading);
   letter-spacing: 0;
 }
 
@@ -285,7 +293,7 @@
   justify-content: center;
 }
 
-/* Servicios and Nosotros: a 743px frame. Servicios is Barlow 900 at 48px; Nosotros centers a 64px title. */
+/* Servicios and Nosotros share the Servicios title scale. */
 .stageLead {
   margin-top: calc(var(--rc-header-height) * -1);
   min-height: 46.42rem;
@@ -310,9 +318,9 @@
 .stageLead .content :global(h1) {
   max-width: 51.5rem;
   font-family: var(--rc-font-caption);
-  font-size: 3rem;
+  font-size: var(--rc-section-title);
   font-weight: 500;
-  line-height: 3.4375rem;
+  line-height: var(--rc-section-title-leading);
   letter-spacing: 0;
 }
 
@@ -339,9 +347,9 @@
 }
 
 .stageLead.alignCenter .content :global(h1) {
-  font-size: 4rem;
+  font-size: var(--rc-section-title);
   font-weight: 700;
-  line-height: 4.375rem;
+  line-height: var(--rc-section-title-leading);
 }
 
 .stageLead.alignCenter .content :global(h1) strong {
@@ -361,10 +369,10 @@
 .billboard .media {
   position: relative;
   inset: auto;
-  width: auto;
+  width: 100%;
   height: 35rem;
   min-height: 0;
-  margin: 0 5rem;
+  margin: 0;
 }
 
 .billboard .content {
@@ -372,7 +380,7 @@
   inset: 0;
   width: auto;
   max-width: none;
-  margin-inline: 5rem;
+  margin-inline: 0;
   align-content: end;
   justify-items: center;
   text-align: center;
@@ -383,9 +391,9 @@
 .billboard .content :global(h1) {
   max-width: 52rem;
   font-family: var(--rc-font-caption);
-  font-size: 3rem;
+  font-size: var(--rc-section-title);
   font-weight: 600;
-  line-height: 3.4375rem;
+  line-height: var(--rc-section-title-leading);
   letter-spacing: 0;
   text-transform: uppercase;
 }
@@ -491,9 +499,9 @@
 .band .content :global(h1) {
   max-width: 51.5rem;
   font-family: var(--rc-font-caption);
-  font-size: 3rem;
+  font-size: var(--rc-section-title);
   font-weight: 500;
-  line-height: 3.4375rem;
+  line-height: var(--rc-section-title-leading);
   letter-spacing: 0;
 }
 
@@ -530,9 +538,9 @@
 .frame .content :global(h1) {
   max-width: 51.5rem;
   font-family: var(--rc-font-caption);
-  font-size: 3rem;
+  font-size: var(--rc-section-title);
   font-weight: 600;
-  line-height: 3.4375rem;
+  line-height: var(--rc-section-title-leading);
   letter-spacing: 0;
   text-transform: uppercase;
 }
@@ -556,6 +564,18 @@
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1;
+}
+
+/* Mid-page photo heroes. Page-top stages and video heroes stay still. */
+.frame .media :global(img),
+.billboard .media :global(img) {
+  transition: transform 520ms ease;
+  transform-origin: center center;
+}
+
+.frame:hover .media :global(img),
+.billboard:hover .media :global(img) {
+  transform: scale(1.08);
 }
 
 .band .actions {
@@ -588,6 +608,16 @@
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame .media :global(img),
+  .billboard .media :global(img),
+  .frame:hover .media :global(img),
+  .billboard:hover .media :global(img) {
+    transition: none;
+    transform: none;
+  }
 }
 
 @media (max-width: 760px) {
@@ -649,9 +679,7 @@
   .billboard .content :global(h1) {
     max-width: 17.5rem;
     text-align: left;
-    font-size: 1.75rem;
     font-weight: 600;
-    line-height: 2.05rem;
   }
 
   .frame .content :global(h1) strong {
@@ -680,11 +708,6 @@
     padding: 1.75rem 1.25rem 2.25rem;
   }
 
-  .portfolio .content :global(h1) {
-    font-size: 2.4rem;
-    line-height: 2.6rem;
-  }
-
   .portfolio .description {
     font-size: 1.05rem;
     line-height: 1.45rem;
@@ -709,11 +732,14 @@
     padding: 1.75rem 1.25rem 2.25rem;
   }
 
-  .stageTall .content :global(h1),
-  .stageLead .content :global(h1),
+  .stageLead.alignCenter .content {
+    padding-top: 3.15rem;
+  }
+
   .stageLead.alignCenter .content :global(h1) {
-    font-size: 2.1rem;
-    line-height: 2.4rem;
+    font-size: clamp(1.4rem, 6.8vw, 1.65rem);
+    line-height: 1.2;
+    max-width: 20rem;
   }
 
   .stageTall .actions :global(a),
@@ -731,6 +757,48 @@
 
   .content :global(h1) {
     text-transform: uppercase;
+  }
+
+  .band .deskBreak,
+  .frame .deskBreak,
+  .stageLead:not(.alignCenter) .deskBreak {
+    display: none;
+  }
+
+  .mobileBreak {
+    display: block;
+  }
+
+  .band .content {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .band .content :global(h1) {
+    max-width: 18.5rem;
+    font-size: 1.45rem;
+    line-height: 1.2;
+  }
+
+  .stageLead:not(.alignCenter) .content :global(h1) {
+    max-width: none;
+    font-size: var(--rc-section-title);
+    line-height: var(--rc-section-title-leading);
+  }
+
+  .frame .content :global(h1) {
+    max-width: 16.5rem;
+    font-size: 1.85rem;
+    line-height: 1.08;
+  }
+
+  .hero {
+    margin-bottom: -1px;
+  }
+
+  .hero .media :global(video) {
+    height: calc(100% + 2px);
+    bottom: -1px;
   }
 
   .actions {
@@ -788,8 +856,6 @@
 
   .band .content :global(h1) {
     max-width: 44rem;
-    font-size: 2.25rem;
-    line-height: 2.25rem;
   }
 }
 
@@ -812,9 +878,26 @@
   }
 
   .stage .media :global([class*="scrim"]),
-  .stage .trajectories,
   .stage .cue {
     display: none;
+  }
+
+  .stage:not(.stageLead) .trajectories,
+  .stageLead:not(.alignCenter) .trajectories,
+  .portfolio .trajectories {
+    display: block;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    width: 100%;
+    height: 20rem;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .portfolio .trajectories {
+    height: 62.5vw;
   }
 
   .stage .content {
@@ -827,8 +910,6 @@
 
   .stage .content :global(h1) {
     max-width: none;
-    font-size: 3rem;
-    line-height: 1.1;
   }
 
   .stage .description {
@@ -842,6 +923,18 @@
     margin-top: 0;
     flex-direction: row;
     align-items: center;
+  }
+
+  .stage .actions :global(a[class*="navy"]) {
+    background: transparent;
+    color: #fff;
+    border-color: #fff;
+  }
+
+  .stage .actions :global(a[class*="navy"]):hover {
+    background: #fff;
+    color: var(--rc-azul);
+    border-color: #fff;
   }
 }
 
@@ -858,8 +951,6 @@
 
   .stage .content :global(h1) {
     max-width: none;
-    font-size: 2.25rem;
-    line-height: 2.25rem;
   }
 
   .stage .description {
@@ -871,6 +962,47 @@
 
   .stage .actions {
     margin-top: 0;
+  }
+
+  .frame .media::after,
+  .billboard .media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.28) 0%,
+      rgba(0, 0, 0, 0.5) 46%,
+      rgba(0, 0, 0, 0.74) 100%
+    );
+  }
+
+  .stageLead .actions :global(a[class*="navy"]),
+  .stageTall .actions :global(a[class*="navy"]),
+  .portfolio .actions :global(a[class*="navy"]) {
+    background: transparent;
+    color: #fff;
+    border-color: #fff;
+  }
+
+  .stageLead .actions :global(a[class*="navy"]):hover,
+  .stageTall .actions :global(a[class*="navy"]):hover,
+  .portfolio .actions :global(a[class*="navy"]):hover {
+    background: #fff;
+    color: var(--rc-azul);
+    border-color: #fff;
+  }
+
+  .band .content {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .band .content :global(h1) {
+    max-width: 18.5rem;
+    margin-inline: auto;
   }
 
   .band {
