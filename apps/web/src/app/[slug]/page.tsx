@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PageSections } from "../../components/PageSections";
-import { getFallbackPage, getPageBySlug, getSiteSetting, getStaticSlugs } from "../../lib/strapi";
+import { LivePage } from "../../components/LivePage";
+import { getFallbackPage, getPageBySlug, getStaticSlugs } from "../../lib/strapi";
 
 type RouteParams = { slug: string };
 
@@ -26,7 +26,7 @@ export async function generateMetadata({
 
 export default async function CmsPage({ params }: { params: Promise<RouteParams> }) {
   const { slug } = await params;
-  const [page, settings] = await Promise.all([getPageBySlug(slug), getSiteSetting()]);
+  const page = await getPageBySlug(slug);
   if (!page) notFound();
-  return <PageSections page={page} settings={settings} />;
+  return <LivePage slug={slug} page={page} />;
 }

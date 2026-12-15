@@ -1,0 +1,8 @@
+DirectoryIndex index.php index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  <Files "site.json">
+    Header set Cache-Control "no-store, no-cache, must-revalidate"
+  </Files>
+</IfModule>

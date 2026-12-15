@@ -110,6 +110,41 @@ pnpm build:storybook        # packages/ui/storybook-static
 
 El video de Nosotros toma la miniatura de YouTube (`i.ytimg.com`) hasta que empieza la reproducción. No lleva una foto local encima del reproductor.
 
+### Sitio publicado (`/site.json`)
+
+En producción (export estático en cPanel), el frontend vuelve a pedir `/site.json` al cargar y pinta textos, secciones y ajustes de sitio desde ahí. El HTML del build sirve de respaldo hasta que llega el JSON; **recarga la página pública** (una vez) para ver lo que guardaste en el editor.
+
+El build copia `apps/web/src/content/site.json` a `apps/web/public/site.json` (ese archivo generado no se commitea). En desarrollo con `pnpm dev:web` el comportamiento es el mismo: conviene tener `public/site.json` actualizado (se regenera al arrancar o al cambiar la config de Next).
+
+En el repo hay `apps/web/public/.htaccess` para el hosting Apache: `ErrorDocument 404` apunta a `/404.html` del export, y `site.json` sale con `Cache-Control: no-store` para que el navegador no quede con contenido viejo. En Next.js, rutas inexistentes usan `apps/web/src/app/not-found.tsx`.
+
+### Editor en cPanel (sin Node)
+
+El contenido del sitio estático se edita en **https://tu-dominio/admin/** (también `/editor.php`, que redirige ahí). Solo hace falta PHP en el hosting; no corre Node ni Strapi en cPanel.
+
+**Contraseña:** en el servidor, copia `apps/web/public/admin/editor-config.sample.php` a `editor-config.php` en la misma carpeta y sigue las instrucciones del archivo (hash o `password_sha256`). Ese `editor-config.php` **no se commitea** (está en `.gitignore`). Una vez dentro, la pantalla **Contraseña** puede regenerar el archivo.
+
+**Menú lateral**
+
+| Entrada | Qué hace |
+|---|---|
+| **Sitio** | Marca, navegación, CTA global, WhatsApp, etc. |
+| Cada **página** | Desplegable con **Meta** y cada **sección** del `site.json` |
+| **Medios** | Imágenes y vídeos bajo pestañas |
+| **Estilos** | Guía visual de variantes de botón y tonos de sección |
+| **SEO** | Título y meta description por página, `robots.txt`, regenerar `sitemap.xml` |
+| **Contraseña** | Cambiar la clave del editor |
+
+**Medios — Imágenes / Vídeos:** sustituye un archivo por otro **con el mismo nombre y formato** (reemplazo en sitio). Las rutas en `site.json` que apuntan a ese archivo reciben `?v=` con la marca de tiempo del archivo, de modo que el sitio público muestra el archivo nuevo tras **una recarga**.
+
+**SEO:** edita el título y la descripción de cada página en el JSON. `robots.txt` y `sitemap.xml` se guardan en la **raíz del sitio** (`apps/web/public/` en el repo; en cPanel, junto al HTML en `public_html`), no dentro de `admin/`. Puedes regenerar el sitemap desde el editor.
+
+**Estilos:** referencia de los valores `variant` en CTAs y `tone` en secciones. Al editar una sección, esos campos son **selectores tipo chip** (no hay que memorizar códigos).
+
+**Listas repetibles** (tarjetas, ítems, fotos, viñetas, estadísticas, etc.): se muestran como lista vertical; cada bloque se **colapsa** al título de la fila; **Mover** (⋮⋮) arrastra para reordenar. Si el objeto lleva un campo `index` tipo `01`, `02`, se renumera al guardar el nuevo orden.
+
+**Campos:** la ruta JSON (`pages.0.sections.1.title`, etc.) va en el **tooltip del `<label>`** (pasa el cursor por la etiqueta), no como subtítulo visible.
+
 ## Preview estático
 
 `pnpm preview:static` exporta el sitio a `preview/` para revisarlo sin el CMS. Esa carpeta no se commitea.
@@ -120,6 +155,14 @@ python3 -m http.server 3000 --directory preview
 ```
 
 Inicio queda en http://localhost:3000/. El resto se abre con el archivo: `servicios.html`, `nosotros.html`, `proyectos.html`, `maquinaria.html`. El export deja una carpeta por slug sin `index.html`, así que la ruta limpia (`/servicios`) no resuelve con este servidor.
+
+Para cPanel, sube `preview_cpanel.zip` a `public_html` y extráelo (`preview_cpanel/` y el zip no se commitean). Después:
+
+1. Sube la carpeta **`admin/`** del repo (`index.php`, `admin.css`, `.htaccess`, `.user.ini` y el sample de config). Crea **`editor-config.php`** en el servidor a partir del sample (no subas ni documentes la contraseña real en el repo).
+2. La **primera vez**, si no vienen en el zip, sube también **`robots.txt`**, **`sitemap.xml`** y **`.htaccess`** de `apps/web/public/` a la raíz de `public_html`.
+3. El sitio queda en `/`; el editor en **`/admin`**.
+
+Strapi y `pnpm` siguen siendo para desarrollo local; en el hosting solo corre el export estático + el editor PHP.
 
 ## Comandos
 

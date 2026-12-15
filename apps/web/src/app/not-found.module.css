@@ -1,0 +1,27 @@
+.missing {
+  min-height: calc(100vh - 16rem);
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--rc-header-height) + 2rem);
+}
+
+.inner {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  max-width: 36rem;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--rc-lima);
+  font-family: var(--rc-font-data);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.copy {
+  margin: 0;
+}

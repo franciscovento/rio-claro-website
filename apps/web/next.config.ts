@@ -1,4 +1,12 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { NextConfig } from "next";
+
+const webRoot = process.cwd();
+fs.copyFileSync(
+  path.join(webRoot, "src/content/site.json"),
+  path.join(webRoot, "public/site.json"),
+);
 
 const staticExport = process.env.STATIC_EXPORT === "1";
 

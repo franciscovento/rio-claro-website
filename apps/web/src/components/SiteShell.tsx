@@ -8,6 +8,7 @@ import type { SiteSetting } from "../lib/strapi";
 import { formatPhone, phoneTelHref } from "../lib/phone";
 import { whatsappHref } from "../lib/whatsapp";
 import { FichaModal, type Ficha } from "./FichaModal";
+import { LiveSiteProvider, useLiveSite } from "./LiveSite";
 import { WhatsAppFloat } from "./WhatsAppFloat";
 
 export function SiteShell({
@@ -17,6 +18,16 @@ export function SiteShell({
   settings: SiteSetting;
   children: ReactNode;
 }) {
+  return (
+    <LiveSiteProvider settings={settings}>
+      <SiteFrame>{children}</SiteFrame>
+    </LiveSiteProvider>
+  );
+}
+
+function SiteFrame({ children }: { children: ReactNode }) {
+  const live = useLiveSite();
+  const settings = live!.settings;
   const path = usePathname();
   const [ficha, setFicha] = useState<Ficha | null>(null);
 

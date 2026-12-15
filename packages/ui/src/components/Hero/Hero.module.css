@@ -736,10 +736,6 @@
     padding-top: 3.15rem;
   }
 
-  .stageLead.alignCenter .kicker {
-    display: none;
-  }
-
   .stageLead.alignCenter .content :global(h1) {
     font-size: clamp(1.4rem, 6.8vw, 1.65rem);
     line-height: 1.2;
