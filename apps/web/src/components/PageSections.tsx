@@ -433,7 +433,6 @@ function renderSection(section: SectionData, index: number, settings?: SiteSetti
         videoId={youtubeId}
         title={String(section.heading || "Video Río Claro")}
         start={typeof section.youtubeStart === "number" ? section.youtubeStart : 2}
-        posterSrc={(section.imageSrc as string) || undefined}
         className={styles.celebrationVideo}
       />
     ) : section.imageSrc ? (

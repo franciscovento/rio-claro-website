@@ -835,8 +835,25 @@
     max-width: none;
   }
 
+  .flotaSplit .stack {
+    display: contents;
+  }
+
+  .flotaSplit h2 {
+    order: 1;
+  }
+
   .flotaSplit .playShot {
-    order: -1;
+    order: 2;
+  }
+
+  .flotaSplit .navyLead,
+  .flotaSplit .actions {
+    order: 3;
+  }
+
+  .flotaSplit .play {
+    display: none;
   }
 
   .flotaSplit h2,
@@ -1116,6 +1133,18 @@
   .split.operators {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+
+  .split.operators {
+    gap: 0.85rem;
+  }
+
+  .operatorsSection.operatorsSection {
+    padding-block: 2.25rem 0.75rem;
+  }
+
+  .partnerMedia.partnerMedia.partnerMedia {
+    aspect-ratio: 4 / 1;
   }
 
   .missionCollage {

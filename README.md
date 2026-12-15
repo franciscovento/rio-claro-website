@@ -65,7 +65,7 @@ docs/branding     PDF de dirección creativa
 
 - **Monorepo pnpm.** Misma receta que un sitio + CMS (referencia: marius-web / marius-cms), pero con un tercer paquete de UI. Un solo clone, un lockfile, scripts en la raíz. pnpm aísla React 19 (Next / UI) de React 18 (Strapi) sin pelear hoists.
 - **`packages/ui` + Storybook Vite, no Storybook-dentro-de-Next.** Los bloques tienen que poder diseñarse sin levantar el App Router. Las props son datos serializables (las mismas que Strapi va a enviar). Next.js envuelve el paquete con `transpilePackages`.
-- **Strapi dynamic zone ≡ componentes UI.** `sections.hero` → `<Hero />`, `shared.card` → `<Card />`, etc. Las páginas futuras se arman en el CMS, no como rutas hardcodeadas.
+- **Strapi dynamic zone ≡ componentes UI.** `sections.hero` → `<Hero />`, `shared.card` → `<Card />`, etc. Las páginas se arman en el CMS, no como rutas nuevas por sección.
 - **SQLite en local**, igual que Marius: un archivo, cero Docker para desarrollar. Postgres queda para un entorno desplegado.
 - **Node 24 LTS, no 26 Current.** “Latest stable” en producción es Active LTS. Strapi 5 documenta soporte de LTS pares (`22`, `24`, `26`); 24.21 es el LTS activo al momento de armar el repo. Next.js 16.3 y Strapi 5.53 se instalaron con `@latest` en esa misma fecha.
 
@@ -102,13 +102,24 @@ pnpm dev:storybook          # http://localhost:6006
 pnpm build:storybook        # packages/ui/storybook-static
 ```
 
-## Cómo se va a componer una página
+## Cómo se compone una página
 
-1. En Strapi, una `Page` tiene `slug` + `sections` (dynamic zone).
-2. En Next.js, una ruta futura (`app/[slug]/page.tsx`) pedirá la page con `getPageBySlug` (`apps/web/src/lib/strapi.ts`).
-3. `PageSections` convierte cada bloque CMS en el componente de `@rio-claro/ui`.
+1. En Strapi, una `Page` tiene `slug` y `sections` (dynamic zone).
+2. Next.js resuelve Inicio en `app/page.tsx` y el resto en `app/[slug]/page.tsx` (`servicios`, `nosotros`, `proyectos`, `maquinaria`) con `getPageBySlug` (`apps/web/src/lib/strapi.ts`).
+3. `PageSections` convierte cada bloque del CMS en el componente de `@rio-claro/ui`. Si Strapi no responde, se usa `apps/web/src/content/site.json`.
 
-El cliente Strapi ya está, para no rehacer el patrón de marius-web cuando se implementen las páginas.
+El video de Nosotros toma la miniatura de YouTube (`i.ytimg.com`) hasta que empieza la reproducción. No lleva una foto local encima del reproductor.
+
+## Preview estático
+
+`pnpm preview:static` exporta el sitio a `preview/` para revisarlo sin el CMS. Esa carpeta no se commitea.
+
+```bash
+pnpm preview:static
+python3 -m http.server 3000 --directory preview
+```
+
+Inicio queda en http://localhost:3000/. El resto se abre con el archivo: `servicios.html`, `nosotros.html`, `proyectos.html`, `maquinaria.html`. El export deja una carpeta por slug sin `index.html`, así que la ruta limpia (`/servicios`) no resuelve con este servidor.
 
 ## Comandos
 
@@ -119,6 +130,7 @@ El cliente Strapi ya está, para no rehacer el patrón de marius-web cuando se i
 | `pnpm dev:cms` | Solo Strapi (`strapi develop`) |
 | `pnpm dev:storybook` | Solo librería |
 | `pnpm build:web` | Build de Next.js |
+| `pnpm preview:static` | Export estático en `preview/` |
 | `pnpm build:cms` | Build del admin Strapi |
 | `pnpm lint` | ESLint del frontend |
 

@@ -1,13 +1,18 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type SyntheticEvent } from "react";
 import styles from "./YouTubeEmbed.module.css";
+
+const THUMB_SIZES = ["maxresdefault", "sddefault", "hqdefault"] as const;
+
+function youtubeThumbnail(videoId: string, size: (typeof THUMB_SIZES)[number]) {
+  return `https://i.ytimg.com/vi/${videoId}/${size}.jpg`;
+}
 
 type YouTubeEmbedProps = {
   videoId: string;
   title?: string;
   start?: number;
-  posterSrc?: string;
   className?: string;
 };
 
@@ -71,7 +76,6 @@ export function YouTubeEmbed({
   videoId,
   title = "Video",
   start = 0,
-  posterSrc,
   className,
 }: YouTubeEmbedProps) {
   const reactId = useId().replace(/:/g, "");
@@ -80,6 +84,11 @@ export function YouTubeEmbed({
   const playerRef = useRef<YTPlayer | null>(null);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [thumbIndex, setThumbIndex] = useState(0);
+
+  useEffect(() => {
+    setThumbIndex(0);
+  }, [videoId]);
 
   useEffect(() => {
     let cancelled = false;
@@ -142,8 +151,18 @@ export function YouTubeEmbed({
   return (
     <div className={[styles.wrap, className].filter(Boolean).join(" ")}>
       <div className={styles.frame} id={hostId} ref={hostRef} title={title} />
-      {posterSrc && !playing ? (
-        <img className={styles.poster} src={posterSrc} alt="" aria-hidden />
+      {!playing ? (
+        <img
+          className={styles.poster}
+          src={youtubeThumbnail(videoId, THUMB_SIZES[thumbIndex])}
+          alt=""
+          aria-hidden
+          onLoad={(event: SyntheticEvent<HTMLImageElement>) => {
+            // YouTube returns a 120px placeholder when the larger size is missing.
+            if (event.currentTarget.naturalWidth > 120) return;
+            setThumbIndex((index) => Math.min(index + 1, THUMB_SIZES.length - 1));
+          }}
+        />
       ) : null}
       <button
         type="button"
