@@ -112,6 +112,22 @@
 }
 
 @media (max-width: 800px) {
+  .light,
+  .navy {
+    justify-items: stretch;
+    text-align: left;
+  }
+
+  .sectionTitle.sectionTitle {
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+
+  .intro,
+  .navy .intro {
+    text-align: left;
+  }
+
   .grid {
     grid-template-columns: 1fr;
   }

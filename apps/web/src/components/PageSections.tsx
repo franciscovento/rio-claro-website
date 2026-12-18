@@ -255,12 +255,12 @@ function renderSection(section: SectionData, index: number, settings?: SiteSetti
           : null
       : null;
     const split = !fleet && !centered && !brief && !gallery && Boolean((section.cta as CtaData)?.label);
+    const catalog = section.anchor === "equipos";
     const cardLayout = section.carousel ? (
       <CardScroller label={String(section.heading || "Contenido")}>{cards}</CardScroller>
     ) : (
-      <div className={`${columns} ${styles.stagger}`}>{cards}</div>
+      <div className={`${columns} ${styles.stagger}${catalog ? ` ${styles.catalogGrid}` : ""}`}>{cards}</div>
     );
-    const catalog = section.anchor === "equipos";
     const industries = section.anchor === "industrias";
     const works = section.anchor === "ejecutados";
     const heading = section.heading ? (
@@ -380,7 +380,15 @@ function renderSection(section: SectionData, index: number, settings?: SiteSetti
             </div>
           ) : (
             <div className={styles.stack}>
-              <div className={centered ? `${styles.stack} ${styles.center}` : styles.stack}>
+              <div
+                className={
+                  catalog
+                    ? `${styles.stack} ${styles.center} ${styles.catalogCopy}`
+                    : centered
+                      ? `${styles.stack} ${styles.center}`
+                      : styles.stack
+                }
+              >
                 {heading}
                 {intro}
                 {industries ? null : (
@@ -501,14 +509,29 @@ function renderSection(section: SectionData, index: number, settings?: SiteSetti
           >
             {String(section.heading).split("\n").map((line, lineIndex) => (
               <span key={`${lineIndex}-${line}`}>
-                {lineIndex > 0 ? <br /> : null}
-                {line.split(/(\*\*[^*]+\*\*)/g).map((part, partIndex) =>
-                  part.startsWith("**") ? (
-                    <strong key={`${lineIndex}-${partIndex}`}>{part.slice(2, -2)}</strong>
-                  ) : (
-                    part
-                  ),
-                )}
+                {lineIndex > 0 ? (
+                  <>
+                    {" "}
+                    <br className={styles.deskBreak} />
+                  </>
+                ) : null}
+                {line.split("||").map((chunk, chunkIndex) => (
+                  <span key={`${lineIndex}-${chunkIndex}`}>
+                    {chunkIndex > 0 ? (
+                      <>
+                        {" "}
+                        <br className={styles.mobileBreak} />
+                      </>
+                    ) : null}
+                    {chunk.split(/(\*\*[^*]+\*\*)/g).map((part, partIndex) =>
+                      part.startsWith("**") ? (
+                        <strong key={`${lineIndex}-${chunkIndex}-${partIndex}`}>{part.slice(2, -2)}</strong>
+                      ) : (
+                        part
+                      ),
+                    )}
+                  </span>
+                ))}
               </span>
             ))}
           </Heading>
@@ -631,7 +654,11 @@ function renderSection(section: SectionData, index: number, settings?: SiteSetti
     const tone = section.tone === "navy" ? "navy" : "light";
     return (
       <Block key={index} id={id}>
-        <Section tone={tone === "navy" ? "navy" : "light"} width={tone === "light" ? "wide" : "default"}>
+        <Section
+          tone={tone === "navy" ? "navy" : "light"}
+          width={tone === "light" ? "wide" : "default"}
+          className={styles.testimonialsSection}
+        >
           <Testimonials
             heading={section.heading as string}
             intro={section.intro as string}

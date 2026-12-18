@@ -294,7 +294,7 @@
         {
           "__component": "sections.split",
           "anchor": "equipamiento",
-          "heading": "EQUIPAMIENTO DE ALTO\nRENDIMIENTO.",
+          "heading": "EQUIPAMIENTO DE||ALTO\nRENDIMIENTO.",
           "body": "Para este servicio contamos con flota propia de maquinaria pesada y transporte de material, operada por expertos según lo requiera cada proyecto.",
           "imageSrc": "/media/machine-320gc.png",
           "imageAlt": "Excavadora CAT 320GC",
@@ -519,7 +519,7 @@
           "__component": "sections.hero",
           "layout": "portfolio",
           "kicker": "Trayectorias que construyen",
-          "title": "Proyectos que dejan\nhuella en el territorio",
+          "title": "Proyectos que||dejan\nhuella en||el territorio",
           "description": "Conoce cómo nuestra capacidad técnica, flota de alta disponibilidad y precisión en terreno han impulsado obras clave de infraestructura y movimiento de tierra en todo el país.",
           "imageSrc": "/media/hero-proyectos.jpg",
           "imageAlt": "Obra de fundaciones con excavadora y equipo en terreno",
@@ -682,7 +682,7 @@
         {
           "__component": "sections.card-grid",
           "anchor": "equipos",
-          "heading": "Equipos especializados para cada etapa y exigencia de tu proyecto.",
+          "heading": "Equipos especializados para cada\netapa y exigencia de tu proyecto.",
           "intro": "Alta capacidad y precisión en obras de excavación, demolición, drenaje y fundaciones de edificación.",
           "tone": "navy",
           "align": "center",

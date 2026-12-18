@@ -77,11 +77,10 @@ export function StatRow({ id, heading, items, tone = "light", variant = "display
               {item.icon ? <StatIcon name={item.icon} /> : null}
               <dt className={styles.value}>
                 <CountValue value={item.value} />
-                {item.icon ? <span className={styles.note}>| {item.label}</span> : null}
               </dt>
-              {item.icon ? null : (
-                <dd className={styles.label}>{variant === "metric" ? `| ${item.label}` : item.label}</dd>
-              )}
+              <dd className={item.icon ? styles.note : styles.label}>
+                {item.icon || variant === "metric" ? `| ${item.label}` : item.label}
+              </dd>
             </div>
           ))}
         </dl>

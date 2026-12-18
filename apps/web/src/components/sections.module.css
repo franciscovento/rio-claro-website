@@ -18,6 +18,14 @@
   animation: rise 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
 }
 
+/* The hero rises once. Photo, gradient and text stay inside it, so a dark frame does not show ahead of the image. */
+.pending :global([class*="Hero-module"]) :global([class*="Hero-module"]),
+.revealed :global([class*="Hero-module"]) :global([class*="Hero-module"]) {
+  animation: none;
+  translate: none;
+  opacity: 1;
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -197,7 +205,9 @@
 }
 
 .catalogTitle.catalogTitle {
-  max-width: 34rem;
+  max-width: 52rem;
+  white-space: pre-line;
+  text-wrap: wrap;
 }
 
 .catalogLead.catalogLead {
@@ -206,6 +216,38 @@
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.25rem;
+}
+
+/* The machine hover scales upward out of the card. Keep this copy on the
+   navy field so the truck slides behind the type instead of covering it. */
+.catalogCopy {
+  position: relative;
+  z-index: 4;
+  background: var(--rc-azul);
+}
+
+.catalogGrid {
+  padding-top: var(--rc-space-6);
+}
+
+@media (max-width: 768px) {
+  .catalogCopy {
+    justify-items: stretch;
+    text-align: left;
+  }
+
+  .catalogTitle.catalogTitle {
+    max-width: none;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .catalogLead.catalogLead {
+    margin-inline: 0;
+    text-align: left;
+  }
 }
 
 .industryTitle.industryTitle {
@@ -286,6 +328,14 @@
   line-height: var(--rc-section-title-leading);
   letter-spacing: 0;
   text-transform: uppercase;
+}
+
+.deskBreak {
+  display: inline;
+}
+
+.mobileBreak {
+  display: none;
 }
 
 .equipLead.equipLead.equipLead,
@@ -381,6 +431,36 @@
   min-height: 26.75rem;
   padding-block: 6.25rem 7.875rem;
   box-sizing: border-box;
+}
+
+@media (max-width: 800px) {
+  .testimonialsSection.testimonialsSection {
+    padding-top: calc(var(--rc-space-8) - 40px);
+  }
+
+  .ctaPreFooter .center,
+  .ctaEjecucion .center {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .ctaPreFooter .center .actions,
+  .ctaEjecucion .center .actions {
+    justify-content: flex-start;
+  }
+
+  .ctaPreFooter .ctaMedium.ctaMedium.ctaMedium,
+  .ctaPreFooter .ctaDisplay.ctaDisplay.ctaDisplay,
+  .ctaPreFooter .navyBanner.navyBanner.navyBanner,
+  .ctaPreFooter .bannerTitle.bannerTitle.bannerTitle,
+  .ctaPreFooter .ctaLead.ctaLead.ctaLead {
+    margin-inline: 0;
+    text-align: left;
+  }
+
+  .ctaPreFooter.ctaPreFooter:has(.bannerTitle) {
+    padding-top: calc(4.5rem - 40px);
+  }
 }
 
 .contactFooter.contactFooter {
@@ -821,6 +901,14 @@
 }
 
 @media (max-width: 800px) {
+  .equipTitle .deskBreak {
+    display: none;
+  }
+
+  .equipTitle .mobileBreak {
+    display: block;
+  }
+
   .split.years,
   .split.equip,
   .split.flotaSplit,

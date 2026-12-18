@@ -82,9 +82,9 @@
 
 .chipsHeading.chipsHeading.chipsHeading {
   font-family: var(--rc-font-body);
-  font-size: var(--rc-section-title);
+  font-size: 1.75rem;
   font-weight: 700;
-  line-height: var(--rc-section-title-leading);
+  line-height: 1.25;
   letter-spacing: 0;
   text-align: center;
 }

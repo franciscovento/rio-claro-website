@@ -86,20 +86,9 @@
   justify-content: space-between;
   gap: 1.25rem;
   padding: 1.75rem 1.35rem;
-  background: #080e2c;
+  background: #172a3a;
   color: #fff;
   overflow: hidden;
-}
-
-.aside::before {
-  content: "";
-  position: absolute;
-  inset: auto -18% -28% auto;
-  width: 12rem;
-  height: 12rem;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(91, 58, 140, 0.55) 0%, transparent 70%);
-  pointer-events: none;
 }
 
 .asideCopy {

@@ -628,6 +628,11 @@
     background: var(--rc-azul);
   }
 
+  .frame.hero,
+  .billboard.hero {
+    background: transparent;
+  }
+
   .hero > .media {
     position: relative;
     inset: auto;
@@ -761,6 +766,7 @@
 
   .band .deskBreak,
   .frame .deskBreak,
+  .portfolio .deskBreak,
   .stageLead:not(.alignCenter) .deskBreak {
     display: none;
   }
