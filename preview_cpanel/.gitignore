@@ -1,0 +1,14 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+*.swp
+
+# Secrets
+admin/editor-config.php
+
+# Local backups / upload bundles
+*.bak
+*.zip

@@ -156,7 +156,7 @@ python3 -m http.server 3000 --directory preview
 
 Inicio queda en http://localhost:3000/. El resto se abre con el archivo: `servicios.html`, `nosotros.html`, `proyectos.html`, `maquinaria.html`. El export deja una carpeta por slug sin `index.html`, así que la ruta limpia (`/servicios`) no resuelve con este servidor.
 
-Para cPanel, sube `preview_cpanel.zip` a `public_html` y extráelo. Este monorepo no commitea `preview_cpanel/` ni el zip: el export vive en su propio repositorio git dentro de `preview_cpanel/`. Después:
+Para cPanel, sube `preview_cpanel.zip` a `public_html` y extráelo. `preview_cpanel/` se versiona en este mismo repositorio ([rio-claro-website](https://github.com/rafaelbecks/rio-claro-website)); el zip no se commitea. Después:
 
 1. Sube la carpeta **`admin/`** del repo (`index.php`, `admin.css`, `.htaccess`, `.user.ini` y el sample de config). Crea **`editor-config.php`** en el servidor a partir del sample (no subas ni documentes la contraseña real en el repo).
 2. La **primera vez**, si no vienen en el zip, sube también **`robots.txt`**, **`sitemap.xml`** y **`.htaccess`** de `apps/web/public/` a la raíz de `public_html`.
@@ -164,17 +164,11 @@ Para cPanel, sube `preview_cpanel.zip` a `public_html` y extráelo. Este monorep
 
 Strapi y `pnpm` siguen siendo para desarrollo local; en el hosting solo corre el export estático + el editor PHP.
 
-### Repositorio de `preview_cpanel`
+### Carpeta `preview_cpanel`
 
-`preview_cpanel/` es un repositorio git aparte, en la rama `main`. No forma parte del historial de este monorepo: `.gitignore` lo excluye, igual que `preview/` y `preview_cpanel.zip`.
+`preview_cpanel/` es el export estático listo para cPanel: HTML, `_next/`, medios, `site.json` y el editor PHP. Forma parte de este repositorio, en `main`.
 
-Ese repo versiona el export estático listo para cPanel (HTML, `_next/`, medios, `site.json` y el editor PHP). Quedan fuera `admin/editor-config.php` (hash de la contraseña), `site.json.bak`, los `.zip` y `.DS_Store`.
-
-```bash
-cd preview_cpanel
-git status
-git log --oneline
-```
+Quedan fuera del historial `preview_cpanel/admin/editor-config.php` (hash de la contraseña), `site.json.bak`, los `.zip` y `.DS_Store`. `preview/` sigue sin commitearse.
 
 ## Comandos
 

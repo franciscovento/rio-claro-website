@@ -1,0 +1,825 @@
+{
+  "settings": {
+    "siteName": "Río Claro",
+    "tagline": "Territorio · Trabajo · Progreso",
+    "phone": "+56 9 9600 0497",
+    "email": "contacto@rioclaromaquinarias.cl",
+    "address": "Monseñor Francisco Valdés Subercaseaux N°40, Villarrica",
+    "whatsappNumber": "56996000497",
+    "whatsappMessage": "Hola Río Claro Maquinarias, quiero cotizar un proyecto.",
+    "footerSummary": "Soluciones de movimiento de tierra, infraestructura y arriendo de maquinaria pesada para un desarrollo más sostenible. La transformación nunca se detiene.",
+    "primaryCta": { "label": "Cotizar", "href": "#cotizar", "variant": "primary" },
+    "navItems": [
+      { "label": "Inicio", "href": "/" },
+      { "label": "Servicios", "href": "/servicios" },
+      { "label": "Maquinaria", "href": "/maquinaria" },
+      { "label": "Proyectos", "href": "/proyectos" },
+      { "label": "Nosotros", "href": "/nosotros" }
+    ],
+    "serviceLinks": [
+      { "label": "Movimiento de tierra", "href": "/servicios#soluciones" },
+      { "label": "Arriendo de maquinaria", "href": "/servicios#soluciones" },
+      { "label": "Fundaciones y drenajes", "href": "/servicios#soluciones" },
+      { "label": "Demoliciones", "href": "/servicios#soluciones" },
+      { "label": "Venta de áridos", "href": "/servicios#soluciones" },
+      { "label": "Retiro de escombros", "href": "/servicios#soluciones" }
+    ],
+    "socialLinks": [
+      { "label": "Facebook", "href": "https://www.facebook.com/RIOCLAROLTDA" },
+      { "label": "YouTube", "href": "https://www.youtube.com/@RioClaroMaquinarias" },
+      { "label": "Instagram", "href": "https://www.instagram.com/rioclaromaquinarias/" }
+    ]
+  },
+  "pages": [
+    {
+      "title": "Inicio",
+      "slug": "inicio",
+      "seoDescription": "Movimiento de tierra, maquinaria pesada y áridos para obras en La Araucanía.",
+      "sections": [
+        {
+          "__component": "sections.hero",
+          "kicker": "",
+          "title": "Transformación\nque sigue en movimiento",
+          "description": "Soluciones de movimiento de tierra, infraestructura y arriendo de maquinaria pesada diseñadas para impulsar el desarrollo de los proyectos más exigentes.",
+          "imageSrc": "/media/hero-home-poster.jpg",
+          "imageAlt": "Excavadora cargando un camión tolva en una faena urbana",
+          "videoSrc": "/media/hero-home.mp4",
+          "showTrajectories": true,
+          "size": "default",
+          "placement": "center",
+          "cta": { "label": "Cotizar equipo", "href": "#cotizar", "variant": "primary" },
+          "secondaryCta": { "label": "Explorar servicios", "href": "/servicios", "variant": "navy" }
+        },
+        {
+          "__component": "sections.stat-row",
+          "anchor": "cifras",
+          "tone": "light",
+          "scrollTarget": "capacidad",
+          "items": [
+            { "value": "+300", "label": "proyectos" },
+            { "value": "+10", "label": "años" },
+            { "value": "+200", "label": "clientes" }
+          ]
+        },
+        {
+          "__component": "sections.logo-row",
+          "anchor": "clientes",
+          "heading": "Nuestros clientes",
+          "items": [
+            { "label": "Constructora Grupo Alerce", "imageSrc": "/brand/clients/grupo-alerce.png" },
+            { "label": "Vanguard", "imageSrc": "/brand/clients/vanguard.png" },
+            { "label": "Del Bosque", "imageSrc": "/brand/clients/del-bosque.png" },
+            { "label": "JCS Constructora", "imageSrc": "/brand/clients/ics.png" },
+            { "label": "Don Julio", "imageSrc": "/brand/clients/don-julio.png" },
+            { "label": "Sepco", "imageSrc": "/brand/clients/sepco.png" },
+            { "label": "Agrícola Villarrica", "imageSrc": "/brand/clients/agricola-villarrica.png" }
+          ]
+        },
+        {
+          "__component": "sections.feature-list",
+          "anchor": "capacidad",
+          "heading": "Capacidad técnica en terreno",
+          "intro": "Todo lo que tu obra necesita en terreno.\nMaquinaria, operadores y áridos en un solo proveedor.",
+          "variant": "rows",
+          "imageSrc": "/media/capacidad.jpg",
+          "imageAlt": "Excavadora cargando un camión tolva en una faena urbana",
+          "items": [
+            {
+              "title": "Movimiento de tierra",
+              "description": "Realizamos excavaciones y nivelaciones. Para obras civiles, agrícolas, particulares y más.",
+              "href": "/servicios#soluciones"
+            },
+            {
+              "title": "Arriendo de maquinaria",
+              "description": "Arrendamos equipos pesados con operador. Contamos con operadores expertos para cada faena.",
+              "href": "/maquinaria"
+            },
+            {
+              "title": "Demoliciones y fundaciones",
+              "description": "Demolemos y retiramos los escombros. Excavamos y preparamos fundaciones para tu obra.",
+              "href": "/servicios#soluciones"
+            },
+            {
+              "title": "Venta de áridos",
+              "description": "Vendemos materiales áridos como arena, ripio, gravilla y más. Despachamos directo a tu obra la cantidad que necesitas.",
+              "href": "/servicios#soluciones"
+            }
+          ]
+        },
+        {
+          "__component": "sections.hero",
+          "anchor": "aliados",
+          "title": "**Aliados** estratégicos||en terreno\npara cada||etapa de tu **proyecto.**",
+          "imageSrc": "/media/hero-aliados-poster.jpg",
+          "imageAlt": "Excavadora abriendo una zanja en una ladera",
+          "videoSrc": "/media/hero-aliados.mp4",
+          "showTrajectories": false,
+          "size": "default",
+          "placement": "center",
+          "align": "center",
+          "cta": null
+        },
+        {
+          "__component": "sections.card-grid",
+          "anchor": "proyectos-home",
+          "heading": "Proyectos",
+          "intro": "Obras que impulsan el crecimiento de La Araucanía y reflejan la calidad de nuestro trabajo.",
+          "tone": "light",
+          "align": "center",
+          "columns": "3",
+          "cards": [
+            {
+              "title": "Parque Andino y Tierra Nativa, Villarrica",
+              "description": "Drenaje, fundación de edificios, alcantarillado y movimiento de tierra.",
+              "href": "/proyectos#obra-02",
+              "variant": "panel",
+              "imageSrc": "/media/obra-02-a.jpg",
+              "imageAlt": "Excavación junto a un conjunto habitacional en construcción",
+              "overlay": "scrim",
+              "actionLabel": "Ver proyecto"
+            },
+            {
+              "title": "Condominio Floresta, Villarrica",
+              "description": "Movimiento de tierra para condominio residencial.",
+              "href": "/proyectos#obra-05",
+              "variant": "panel",
+              "imageSrc": "/media/project-floresta.jpg",
+              "imageAlt": "Faena de excavación en un condominio",
+              "overlay": "scrim",
+              "actionLabel": "Ver proyecto"
+            },
+            {
+              "title": "Palguín 43, Pucón",
+              "description": "Fundaciones para edificio residencial.",
+              "href": "/proyectos#obra-01",
+              "variant": "panel",
+              "imageSrc": "/media/hero-proyectos.jpg",
+              "imageAlt": "Excavadora en una obra con fundaciones",
+              "overlay": "scrim",
+              "actionLabel": "Ver proyecto"
+            }
+          ]
+        },
+        {
+          "__component": "sections.card-grid",
+          "anchor": "flota",
+          "heading": "¿Necesitas maquinaria para tu próximo proyecto?",
+          "intro": "Cotiza de forma directa y recibe\nasesoría especializada según tu tipo de obra.",
+          "tone": "navy",
+          "columns": "2",
+          "carousel": false,
+          "cta": { "label": "Solicitar cotización rápida", "href": "#cotizar", "variant": "primary" },
+          "cards": [
+            {
+              "title": "CAT 320GC",
+              "eyebrow": "Servicio",
+              "description": "Confiabilidad y bajo consumo para excavación y carguío en obra.",
+              "variant": "machine",
+              "imageSrc": "/media/machine-320gc.png",
+              "imageAlt": "Excavadora CAT 320GC",
+              "actionLabel": "Ver ficha técnica",
+              "ficha": true,
+              "specs": "Potencia Bruta: 107 kW / 143 hp\nPeso Operativo: 20.400 kg\nCapacidad Balde: 1,0 m³"
+            },
+            {
+              "title": "Camión Tolva 4848",
+              "eyebrow": "Servicio",
+              "description": "Tracción 8x4 para transporte de tierra, áridos y escombros.",
+              "variant": "machine",
+              "imageSrc": "/media/machine-tolva.png",
+              "imageAlt": "Camión tolva naranja",
+              "actionLabel": "Ver ficha técnica",
+              "ficha": true,
+              "specs": "Potencia Bruta: 350 kW / 476 hp\nPeso Operativo: 48.000 kg\nCapacidad Balde: 20 m³"
+            }
+          ]
+        },
+        {
+          "__component": "sections.cta-banner",
+          "anchor": "ejecucion",
+          "heading": "Ejecución de excavaciones masivas, rellenos compactados y despeje de terrenos con flota de alta capacidad operativa.",
+          "tone": "light",
+          "cta": { "label": "Cotizar equipo", "href": "#cotizar", "variant": "primary" },
+          "secondaryCta": { "label": "Explorar servicios", "href": "/servicios", "variant": "navy" }
+        }
+      ]
+    },
+    {
+      "title": "Servicios",
+      "slug": "servicios",
+      "seoDescription": "Movimiento de tierra, arriendo de maquinaria, fundaciones, demoliciones, áridos y retiro de escombros.",
+      "sections": [
+        {
+          "__component": "sections.hero",
+          "layout": "stage",
+          "kicker": "Soluciones integrales",
+          "title": "**Movemos** la tierra||que\nsostiene||grandes **proyectos.**",
+          "description": "Soluciones operativas a gran escala, con flota moderna y personal calificado.",
+          "cta": null,
+          "imageSrc": "/media/hero-servicios-poster.jpg",
+          "imageAlt": "Excavadora CAT cargando un camión tolva",
+          "videoSrc": "/media/hero-servicios.mp4",
+          "showTrajectories": true,
+          "size": "lead",
+          "placement": "center"
+        },
+        {
+          "__component": "sections.feature-list",
+          "anchor": "soluciones",
+          "heading": "Soluciones integrales",
+          "variant": "chips",
+          "items": [
+            { "title": "Movimiento de tierra", "href": "#cotizar" },
+            { "title": "Arriendo de maquinaria", "href": "/maquinaria" },
+            { "title": "Fundaciones y drenajes", "href": "#cotizar" },
+            { "title": "Demoliciones", "href": "#cotizar" },
+            { "title": "Venta de áridos", "href": "#cotizar" },
+            { "title": "Retiro de escombros", "href": "#cotizar" }
+          ]
+        },
+        {
+          "__component": "sections.stat-row",
+          "anchor": "metricas",
+          "tone": "light",
+          "items": [
+            { "value": "+80.000", "label": "Metros cúbicos al año", "icon": "mountain" },
+            { "value": "100%", "label": "Cumplimiento de plazos operacionales", "icon": "clock" },
+            { "value": "24/7", "label": "Disponibilidad de soporte técnico en ruta", "icon": "truck" },
+            { "value": "0", "label": "Incidentes críticos (Estándar de seguridad)", "icon": "shield" }
+          ]
+        },
+        {
+          "__component": "sections.split",
+          "imageSrc": "/media/anos-sur.jpg",
+          "imageAlt": "Excavadora CAT sobre un acopio de material",
+          "videoSrc": "/media/anos-sur.mp4",
+          "imageSide": "left",
+          "heading": "Más de\n**10 años**\nmoviendo el\ndesarrollo del\n**sur de Chile.**"
+        },
+        {
+          "__component": "sections.steps",
+          "anchor": "proceso",
+          "kicker": "Proceso operativo",
+          "kickerTone": "grafito",
+          "intro": "Un proceso de trabajo claro y ordenado, con respaldo técnico desde la evaluación inicial hasta la entrega del proyecto.",
+          "columns": "2",
+          "items": [
+            {
+              "index": "01",
+              "title": "Evaluación",
+              "body": "Evaluamos en obra el terreno, el tipo de suelo y las especificaciones técnicas del proyecto para definir equipos, volúmenes y plazos."
+            },
+            {
+              "index": "02",
+              "title": "Despliegue de Maquinaria",
+              "body": "Movilizamos la maquinaria requerida, en óptimas condiciones y con operadores expertos, según el cronograma de cada obra."
+            },
+            {
+              "index": "03",
+              "title": "Ejecución y Control",
+              "body": "Supervisamos cada avance en terreno y mantenemos comunicación directa con el cliente hasta entregar lo acordado."
+            }
+          ]
+        },
+        {
+          "__component": "sections.hero",
+          "anchor": "gran-escala",
+          "layout": "frame",
+          "title": "Proyectos de||**gran escala**||con\nel **respaldo**||que tu obra||exige.",
+          "imageSrc": "/media/gran-escala.jpg",
+          "imageAlt": "Excavadora cargando un camión tolva frente a un conjunto de casas",
+          "showTrajectories": false,
+          "cta": { "label": "Cotizar", "href": "#cotizar", "variant": "primary" }
+        },
+        {
+          "__component": "sections.split",
+          "anchor": "equipamiento",
+          "heading": "EQUIPAMIENTO DE ALTO\nRENDIMIENTO.",
+          "body": "Para este servicio contamos con flota propia de maquinaria pesada y transporte de material, operada por expertos según lo requiera cada proyecto.",
+          "imageSrc": "/media/machine-320gc.png",
+          "imageAlt": "Excavadora CAT 320GC",
+          "imageSide": "right",
+          "bullets": [
+            { "text": "Nivelación y perfilado de terreno" },
+            { "text": "Operadores con amplia experiencia" },
+            { "text": "Suministro de áridos para relleno" }
+          ],
+          "asideEyebrow": "Servicio",
+          "asideTitle": "CAT 320GC",
+          "asideBody": "Confiabilidad y bajo consumo para excavación y carguío en obra.",
+          "asideAction": "Ver ficha técnica",
+          "asideHref": "#ficha",
+          "asideImage": "/media/machine-320gc.png",
+          "asideSpecs": "Potencia Bruta: 107 kW / 143 hp\nPeso Operativo: 20.400 kg\nCapacidad Balde: 1,0 m³"
+        },
+        {
+          "__component": "sections.card-grid",
+          "anchor": "ejecutados",
+          "heading": "Proyectos ejecutados",
+          "tone": "light",
+          "columns": "2",
+          "cards": [
+            {
+              "title": "Caminos para proyectos privados",
+              "description": "Pucón",
+              "href": "/proyectos",
+              "variant": "panel",
+              "imageSrc": "/media/project-mountain.jpg",
+              "imageAlt": "Excavadora trabajando en una ladera",
+              "overlay": "scrim",
+              "actionLabel": "Ver proyecto"
+            },
+            {
+              "title": "Movimiento de tierra para proyectos habitacionales",
+              "description": "Villarrica",
+              "href": "/proyectos",
+              "variant": "panel",
+              "imageSrc": "/media/project-floresta.jpg",
+              "imageAlt": "Faena habitacional",
+              "overlay": "scrim",
+              "actionLabel": "Ver proyecto"
+            }
+          ]
+        },
+        {
+          "__component": "sections.cta-banner",
+          "anchor": "cierre",
+          "heading": "¿Listo para impulsar tu próximo proyecto?",
+          "description": "Solicita una cotización a nuestro equipo y recibe una propuesta técnica y comercial ajustada a los requerimientos de tu proyecto.",
+          "tone": "light",
+          "cta": { "label": "Solicitar cotización", "href": "#cotizar", "variant": "primary" }
+        }
+      ]
+    },
+    {
+      "title": "Nosotros",
+      "slug": "nosotros",
+      "seoDescription": "Más de una década de movimiento de tierra y maquinaria pesada en La Araucanía.",
+      "sections": [
+        {
+          "__component": "sections.hero",
+          "layout": "stage",
+          "align": "center",
+          "title": "Personas y equipos que\nimpulsan el progreso",
+          "description": "Nacimos en la zona lacustre de La Araucanía para transformar el desarrollo inmobiliario e industrial a través de un servicio técnico, responsable e integral.",
+          "imageSrc": "/media/hero-nosotros.jpg",
+          "imageAlt": "Equipo de Río Claro en una faena junto a maquinaria",
+          "showTrajectories": true,
+          "size": "lead",
+          "placement": "center",
+          "cta": null
+        },
+        {
+          "__component": "sections.steps",
+          "anchor": "trayectoria",
+          "kicker": "Trayectoria verificable",
+          "kickerTone": "grafito",
+          "heading": "Más de una década\nconstruyendo en la Araucanía",
+          "columns": "2",
+          "items": []
+        },
+        {
+          "__component": "sections.hero",
+          "layout": "frame",
+          "title": "Proyectos de||**gran escala**||con\nel **respaldo**||que tu obra||exige.",
+          "imageSrc": "/media/nosotros-faena.jpg",
+          "imageAlt": "Camiones tolva y excavadora trabajando en una faena",
+          "showTrajectories": false,
+          "cta": { "label": "Cotizar equipo", "href": "#cotizar", "variant": "primary" }
+        },
+        {
+          "__component": "sections.steps",
+          "anchor": "valores",
+          "heading": "Nuestros valores fundamentales",
+          "columns": "2",
+          "items": [
+            {
+              "index": "01",
+              "title": "Cumplimiento Riguroso",
+              "body": "Cumplimos lo comprometido: plazos, seguridad y retiro de escombros certificado, con respaldo legal y ambiental."
+            },
+            {
+              "index": "02",
+              "title": "Compromiso en obra",
+              "body": "Cada proyecto recibe el mismo nivel de compromiso y rigor técnico, independiente de su escala, tipo de cliente o complejidad de la obra."
+            },
+            {
+              "index": "03",
+              "title": "Acompañamiento Experto",
+              "body": "Más que arrendar maquinaria, asesoramos al cliente para definir el equipo y el proceso adecuados antes de iniciar la obra."
+            },
+            {
+              "index": "04",
+              "title": "Eficiencia operativa",
+              "body": "Planificación rigurosa y operadores con experiencia que reducen tiempos muertos y optimizan los costos de cada proyecto."
+            }
+          ]
+        },
+        {
+          "__component": "sections.split",
+          "anchor": "celebracion",
+          "tone": "navy",
+          "heading": "10 años construyendo\nconfianza y solidez.",
+          "body": "De la planificación a la entrega final, una mirada a nuestra historia, nuestra capacidad operativa y el estándar de calidad que define a Río Claro.",
+          "youtubeId": "eiUOrtwsn3U",
+          "youtubeStart": 2,
+          "imageSrc": "/media/nosotros-video-poster.jpg",
+          "imageAlt": "Video de celebración de 10 años de Río Claro",
+          "imageSide": "right"
+        },
+        {
+          "__component": "sections.card-grid",
+          "anchor": "mision",
+          "tone": "light",
+          "columns": "3",
+          "cta": { "label": "Cotizar servicios", "href": "#cotizar", "variant": "lima" },
+          "photos": [
+            {
+              "imageSrc": "/media/nosotros-team-1.jpg",
+              "imageAlt": "Colaboradora de Río Claro en oficina"
+            },
+            {
+              "imageSrc": "/media/nosotros-team-2.jpg",
+              "imageAlt": "Colaborador de Río Claro trabajando en notebook"
+            },
+            {
+              "imageSrc": "/media/nosotros-team-operator.jpg",
+              "imageAlt": "Operador junto a camión de la flota Río Claro"
+            },
+            {
+              "imageSrc": "/media/nosotros-team-3.jpg",
+              "imageAlt": "Colaboradora de Río Claro saludando desde la oficina"
+            }
+          ],
+          "cards": [
+            {
+              "title": "Nuestra misión",
+              "description": "Entregar soluciones de maquinaria pesada, movimiento de tierra y áridos con equipos confiables, operadores expertos y un servicio responsable, para que constructoras, inmobiliarias y particulares ejecuten sus proyectos con seguridad y en los plazos comprometidos.",
+              "variant": "content"
+            },
+            {
+              "title": "Nuestra visión",
+              "description": "Ser una empresa líder en maquinaria pesada y movimiento de tierra de La Araucanía, creciendo en cada una de nuestras líneas de equipos para responder mejor a nuestros clientes y acompañar el desarrollo de la industria de la construcción.",
+              "variant": "content"
+            }
+          ]
+        },
+        {
+          "__component": "sections.split",
+          "anchor": "operadores",
+          "kicker": "Operaciones en terreno",
+          "heading": "Operadores de\nnivel destacado",
+          "body": "Detrás de cada máquina hay profesionales de terreno que conocen de primera mano los suelos y condiciones de la zona lacustre. La experiencia de nuestro equipo humano es la garantía de un trabajo seguro y preciso.",
+          "imageSrc": "/brand/finning-cat.png",
+          "imageAlt": "Logos Finning y CAT",
+          "imageSide": "right"
+        },
+        {
+          "__component": "sections.card-grid",
+          "anchor": "galeria",
+          "tone": "light",
+          "columns": "3",
+          "photos": [
+            {
+              "imageSrc": "/media/nosotros-gallery-1.jpg",
+              "imageAlt": "Excavadora trabajando en movimiento de tierra"
+            },
+            {
+              "imageSrc": "/media/nosotros-gallery-2.jpg",
+              "imageAlt": "Profesional de Río Claro en faena junto a excavadora CAT"
+            },
+            {
+              "imageSrc": "/media/nosotros-gallery-3.jpg",
+              "imageAlt": "Equipo en terreno caminando hacia la faena"
+            }
+          ],
+          "cards": []
+        },
+        {
+          "__component": "sections.media-block",
+          "anchor": "galeria-wide",
+          "imageSrc": "/media/nosotros-gallery-wide.jpg",
+          "alt": "Excavadora CAT en una obra de edificación"
+        },
+        {
+          "__component": "sections.cta-banner",
+          "anchor": "contacto",
+          "heading": "¿Buscas un socio estratégico para tu próxima obra?",
+          "description": "Conversemos sobre las necesidades de tu proyecto y planifiquemos el despliegue de maquinaria en terreno.",
+          "tone": "light"
+        }
+      ]
+    },
+    {
+      "title": "Proyectos",
+      "slug": "proyectos",
+      "seoDescription": "Obras de movimiento de tierra, fundaciones y drenaje en Pucón, Villarrica y La Araucanía.",
+      "sections": [
+        {
+          "__component": "sections.hero",
+          "layout": "portfolio",
+          "kicker": "Trayectorias que construyen",
+          "title": "Proyectos que dejan\nhuella en el territorio",
+          "description": "Conoce cómo nuestra capacidad técnica, flota de alta disponibilidad y precisión en terreno han impulsado obras clave de infraestructura y movimiento de tierra en todo el país.",
+          "imageSrc": "/media/hero-proyectos.jpg",
+          "imageAlt": "Obra de fundaciones con excavadora y equipo en terreno",
+          "showTrajectories": true,
+          "size": "default",
+          "placement": "end",
+          "cta": { "label": "Ver todas las obras", "href": "#obras", "variant": "navy" },
+          "secondaryCta": { "label": "Cotizar equipo", "href": "#cotizar", "variant": "primary" }
+        },
+        {
+          "__component": "sections.stat-row",
+          "anchor": "cifras-obras",
+          "heading": "Nuestros proyectos",
+          "variant": "metric",
+          "tone": "light",
+          "items": [
+            { "value": "+300", "label": "Proyectos ejecutados en el territorio" },
+            { "value": "+500.000 m³", "label": "De tierra y material movilizados" },
+            { "value": "100%", "label": "Cumplimiento de plazos contractuales" },
+            { "value": "0", "label": "Accidentes con tiempo perdido (Estándar HSE)" }
+          ]
+        },
+        {
+          "__component": "sections.case-list",
+          "anchor": "obras",
+          "items": [
+            {
+              "index": "01",
+              "title": "Palguín 43 (Pucón) / Miradores El Volcán (Villarrica).",
+              "body": "Ejecución integral de fundaciones, redes de drenaje, alcantarillado y movimiento de tierra para edificios residenciales en Pucón y Villarrica.",
+              "photos": [
+                { "imageSrc": "/media/obra-01-a.jpg", "imageAlt": "Excavadoras junto a un edificio en construcción" },
+                { "imageSrc": "/media/obra-01-b.jpg", "imageAlt": "Faena de movimiento de tierra" },
+                { "imageSrc": "/media/obra-01-c.jpg", "imageAlt": "Detalle de obra en Pucón" }
+              ],
+              "stats": [
+                { "value": "4", "label": "Edificios Residenciales (Fundaciones ejecutadas en la zona lacustre)" },
+                { "value": "100%", "label": "Redes y Alcantarillado (Instalación completa de drenajes y colectores)" },
+                { "value": "0", "label": "Retrasos de Entrega (Cumplimiento estricto de carta GANTT)" }
+              ]
+            },
+            {
+              "index": "02",
+              "title": "Constructora El Bosque (Proyectos: Parque Andino y Tierra Nativa)",
+              "body": "Ejecución integral de fundaciones, redes de drenaje, alcantarillado y movimiento de tierra para edificios residenciales en Pucón y Villarrica.",
+              "photos": [
+                { "imageSrc": "/media/obra-02-a.jpg", "imageAlt": "Vista aérea de fundaciones en la zona lacustre" },
+                { "imageSrc": "/media/obra-02-b.jpg", "imageAlt": "Obra de Parque Andino" },
+                { "imageSrc": "/media/obra-02-c.jpg", "imageAlt": "Movimiento de tierra en Tierra Nativa" }
+              ],
+              "stats": [
+                { "value": "10", "label": "Torres de 8 Pisos (Fundaciones estructurales y obras civiles asociadas)" },
+                { "value": "15k", "label": "m³ de Áridos (Suministro y movimiento certificado para pavimentos y bases)" },
+                { "value": "3", "label": "Servicios Integrados (Movimiento de tierra + áridos + retiro certificado en una sola faena)" }
+              ]
+            },
+            {
+              "index": "03",
+              "title": "Constructora Sepco (Proyecto: Villas Sociales DS19 — Serviu)",
+              "body": "Ejecución integral de fundaciones, redes de drenaje, alcantarillado y movimiento de tierra para edificios residenciales en Pucón y Villarrica.",
+              "photos": [
+                { "imageSrc": "/media/obra-03-a.jpg", "imageAlt": "Excavadora en una faena de gran escala" },
+                { "imageSrc": "/media/obra-03-b.jpg", "imageAlt": "Terraplén en Villarrica" },
+                { "imageSrc": "/media/obra-03-c.jpg", "imageAlt": "Obra de villas sociales" }
+              ],
+              "stats": [
+                { "value": "+36k", "label": "m³ Movidos (Volumen masivo de excavación y terraplenes en Villarrica)" },
+                { "value": "12", "label": "Meses de Operación (Faena continua a gran escala con flota propia)" },
+                { "value": "100%", "label": "Aprobación SERVIU (Rigurosidad en estándares habitacionales y de urbanización)" }
+              ]
+            },
+            {
+              "index": "04",
+              "title": "Grupo Alerce (Proyecto: Parque Pucón Oriente)",
+              "body": "Ejecución integral de fundaciones, redes de drenaje, alcantarillado y movimiento de tierra para edificios residenciales en Pucón y Villarrica.",
+              "photos": [
+                { "imageSrc": "/media/obra-04-a.jpg", "imageAlt": "Excavación junto a edificios residenciales" },
+                { "imageSrc": "/media/obra-04-b.jpg", "imageAlt": "Preparación de terreno en Parque Pucón Oriente" },
+                { "imageSrc": "/media/obra-04-c.jpg", "imageAlt": "Fundaciones en la zona lacustre" }
+              ],
+              "stats": [
+                { "value": "2", "label": "Torres Residenciales (Preparación de terreno y fundaciones de alta complejidad)" },
+                { "value": "100%", "label": "Topografía Estable (Nivelación milimétrica en suelos de la zona lacustre)" },
+                { "value": "0", "label": "Incidentes (HSE) (Cero accidentes con tiempo perdido en terreno)" }
+              ]
+            },
+            {
+              "index": "05",
+              "title": "Inmobiliaria Vanguard / Grupo Plaenge \n(Proyecto: Condominio Floresta)",
+              "body": "Ejecución integral de fundaciones, redes de drenaje, alcantarillado y movimiento de tierra para edificios residenciales en Pucón y Villarrica.",
+              "photos": [
+                { "imageSrc": "/media/obra-05-a.jpg", "imageAlt": "Habilitación de suelo para un condominio" },
+                { "imageSrc": "/media/obra-05-b.jpg", "imageAlt": "Despeje de terreno en Condominio Floresta" },
+                { "imageSrc": "/media/obra-05-c.jpg", "imageAlt": "Maquinaria en la faena de Floresta" }
+              ],
+              "stats": [
+                { "value": "1", "label": "Condominio Completo (Habilitación y despeje integral de suelo residencial)" },
+                { "value": "48h", "label": "Despliegue Inicial (Movilización inmediata de maquinaria pesada a faena)" },
+                { "value": "+10", "label": "Años de Experiencia (Respaldo institucional en la Araucanía)" }
+              ]
+            }
+          ]
+        },
+        {
+          "__component": "sections.testimonials",
+          "anchor": "testimonios",
+          "heading": "Respaldo y testimonios",
+          "intro": "Constructoras e inmobiliarias de La Araucanía confían en nosotros por nuestra seriedad, capacidad de respuesta y el cumplimiento de cada compromiso en terreno. Una relación que se construye obra a obra, con trabajos bien ejecutados y dentro de plazo.",
+          "tone": "light",
+          "items": [
+            {
+              "quote": "Río Claro ejecutó todo el movimiento de tierra de los condominios Parque Andino y Tierra Nativa, en Villarrica. Su cumplimiento de los plazos fue fundamental para completar el proyecto.",
+              "name": "Alexander Bizama",
+              "role": "Ingeniero Constructor · Constructora Del Bosque. Servicio contratado: Movimiento de Tierra Masivo e interno.",
+              "imageSrc": "/media/testimonio-bizama.jpg"
+            },
+            {
+              "quote": "Trabajamos con Río Claro hace 10 años. Hicieron los estacionamientos de nuestros parques, que drenan perfecto incluso en invierno. Los recomiendo por su seriedad y profesionalismo.",
+              "name": "José Rodolfo Valenzuela",
+              "role": "Empresario · Parques Temáticos. Servicio contratado: Movimiento de Tierra, construcción y drenaje de estacionamientos.",
+              "imageSrc": "/media/testimonio-valenzuela.jpg"
+            },
+            {
+              "quote": "Río Claro Maquinarias realizó un trabajo muy profesional en nuestro condominio Parque Pucón Oriente, con gran apoyo y capacidad de respuesta. Como empresa, los recomendamos 100%.",
+              "name": "César Cañete",
+              "role": "Administrador de Obra · Constructora Grupo Alerce. Servicio contratado: Movimiento de Tierra Masivo - Condominio en Pucón.",
+              "imageSrc": "/media/testimonio-canete.jpg"
+            }
+          ]
+        },
+        {
+          "__component": "sections.cta-banner",
+          "heading": "Tu próxima obra empieza con una conversación.",
+          "accentTitle": "Cotiza con nuestro equipo hoy.",
+          "tone": "light",
+          "cta": { "label": "Cotizar equipo", "href": "#cotizar", "variant": "primary" },
+          "secondaryCta": { "label": "Explorar servicios", "href": "/servicios", "variant": "navy" }
+        }
+      ]
+    },
+    {
+      "title": "Maquinaria",
+      "slug": "maquinaria",
+      "seoDescription": "Flota de excavadoras CAT y camiones tolva para arriendo y obras de gran escala.",
+      "sections": [
+        {
+          "__component": "sections.hero",
+          "layout": "stage",
+          "size": "tall",
+          "kicker": "Flota certificada",
+          "title": "**Tecnología** y potencia\nen cada **obra**",
+          "description": "Conoce nuestra flota de maquinaria pesada disponible para arriendo y proyectos viales o industriales.",
+          "imageSrc": "/media/hero-maquinaria.jpg",
+          "imageAlt": "Flota de camiones tolva y excavadoras en faena",
+          "showTrajectories": false,
+          "placement": "center",
+          "cta": { "label": "Cotizar equipo", "href": "#cotizar", "variant": "primary" },
+          "secondaryCta": { "label": "Explorar servicios", "href": "/servicios", "variant": "navy" }
+        },
+        {
+          "__component": "sections.card-grid",
+          "anchor": "equipos",
+          "heading": "Equipos especializados para cada etapa y exigencia de tu proyecto.",
+          "intro": "Alta capacidad y precisión en obras de excavación, demolición, drenaje y fundaciones de edificación.",
+          "tone": "navy",
+          "align": "center",
+          "columns": "3",
+          "carousel": false,
+          "cards": [
+            {
+              "title": "CAT 320GC",
+              "eyebrow": "20 TON",
+              "description": "Confiabilidad y bajo consumo para excavación y carguío en obra.",
+              "variant": "machine",
+              "imageSrc": "/media/machine-320gc.png",
+              "imageAlt": "Excavadora CAT 320",
+              "specs": "Potencia Bruta: 107 kW / 143 hp\nPeso Operativo: 20.400 kg\nCapacidad Balde: 1,0 m³"
+            },
+            {
+              "title": "Camión Tolva 4848",
+              "eyebrow": "48 TON",
+              "description": "Tracción 8x4 para transporte de tierra, áridos y escombros.",
+              "variant": "machine",
+              "imageSrc": "/media/machine-tolva.png",
+              "imageAlt": "Camión tolva",
+              "specs": "Potencia Bruta: 350 kW / 476 hp\nPeso Operativo: 48.000 kg\nCapacidad Balde: 20 m³"
+            },
+            {
+              "title": "CAT 320D2L",
+              "eyebrow": "22 TON",
+              "description": "Alta fuerza de excavación para fundaciones y obras exigentes.",
+              "variant": "machine",
+              "imageSrc": "/media/machine-320d.png",
+              "imageAlt": "Excavadora CAT 320D2L",
+              "specs": "Potencia Bruta: 109 kW / 146 hp\nPeso Operativo: 21.700 kg\nCapacidad Balde: 1,0 a 1,4 m³"
+            }
+          ]
+        },
+        {
+          "__component": "sections.split",
+          "heading": "Flota y equipos para\nobras de gran escala",
+          "body": "Tecnología de punta en excavadoras y camiones tolva que trabajan de forma coordinada para excavar, cargar y trasladar material, optimizando cada etapa de la obra.",
+          "imageSrc": "/media/flota-obra.jpg",
+          "imageAlt": "Excavadora CAT cargando material en una faena",
+          "imageSide": "left",
+          "tone": "navy",
+          "cta": { "label": "Solicitar cotización", "href": "#cotizar", "variant": "primary" }
+        },
+        {
+          "__component": "sections.hero",
+          "anchor": "equipos-banda",
+          "layout": "billboard",
+          "title": "Equipos de última generación\nal ritmo que tu obra exige.",
+          "imageSrc": "/media/equipos-obra.jpg",
+          "imageAlt": "Excavadora 320D2L trabajando en una faena urbana",
+          "showTrajectories": false,
+          "align": "center",
+          "cta": { "label": "Cotizar servicios", "href": "#cotizar", "variant": "lima" }
+        },
+        {
+          "__component": "sections.card-grid",
+          "anchor": "industrias",
+          "heading": "Presencia en diversas industrias",
+          "align": "center",
+          "intro": "Diseñados para las mayores exigencias operativas, con la confianza de sectores clave en todo el territorio.",
+          "tone": "navy",
+          "columns": "3",
+          "cards": [
+            {
+              "title": "Infraestructura Vial\ny Obras Públicas",
+              "description": "Ejecución de proyectos viales bajo plazos estrictos, conformación precisa de subrasantes y terraplenes, y coordinación logística de maquinaria pesada en rutas de alta complejidad geográfica.",
+              "variant": "overlay",
+              "imageSrc": "/media/industria-vial.jpg",
+              "imageAlt": "Excavadora y camión en una obra de infraestructura"
+            },
+            {
+              "title": "Desarrollo Inmobiliario\ne Industrial",
+              "description": "Despeje masivo de terrenos, fundaciones seguras, control de escombros y habilitación rápida de suelos para la construcción de naves industriales y complejos habitacionales.",
+              "variant": "overlay",
+              "imageSrc": "/media/industria-inmobiliario.jpg",
+              "imageAlt": "Excavadora en una obra de edificación"
+            },
+            {
+              "title": "Sector Agrícola\ny Forestal",
+              "description": "Obras de habilitación de suelos, drenajes y gestión hidráulica para optimizar la producción agrícola, además de la apertura de caminos de acceso en zonas rurales complejas.",
+              "variant": "overlay",
+              "imageSrc": "/media/industria-agricola.jpg",
+              "imageAlt": "Excavadora trabajando en un terreno agrícola"
+            },
+            {
+              "title": "Obras civiles y\nProyectos Privados",
+              "description": "Requerimiento de flotas de alta disponibilidad continua (24/7), movimiento de grandes volúmenes de material en terrenos complejos y cumplimiento de normativas de seguridad críticas.",
+              "variant": "overlay",
+              "imageSrc": "/media/industria-civil.jpg",
+              "imageAlt": "Camiones y excavadora en una obra civil"
+            },
+            {
+              "title": "Sector Energético\ny Energías Renovables",
+              "description": "Preparación de plataformas para parques solares o eólicos, excavación de tendidos eléctricos subterráneos y nivelación de terrenos extensos con mínimas tolerancias de error topográfico.",
+              "variant": "overlay",
+              "imageSrc": "/media/industria-energia.jpg",
+              "imageAlt": "Obra de maquinaria junto a turbinas eólicas"
+            }
+          ]
+        },
+        {
+          "__component": "sections.testimonials",
+          "heading": "Respaldo y testimonios",
+          "intro": "Líderes de la industria confían en nosotros por nuestra solidez operativa, precisión técnica y la entrega constante de resultados excepcionales en terreno.",
+          "tone": "navy",
+          "items": [
+            {
+              "quote": "Río Claro ejecutó todo el movimiento de tierra de los condominios Parque Andino y Tierra Nativa, en Villarrica. Su cumplimiento de los plazos fue fundamental para completar el proyecto.",
+              "name": "Alexander Bizama",
+              "role": "Ingeniero Constructor · Constructora Del Bosque. Servicio contratado: Movimiento de tierra masivo e interno.",
+              "imageSrc": "/media/testimonio-bizama.jpg"
+            },
+            {
+              "quote": "Trabajamos con Río Claro hace 10 años. Hicieron los estacionamientos de nuestros parques, que drenan perfecto incluso en invierno. Los recomiendo por su seriedad y profesionalismo.",
+              "name": "José Rodolfo Valenzuela",
+              "role": "Empresario · Parques Temáticos. Servicio contratado: Movimiento de tierra, construcción y drenaje de estacionamientos.",
+              "imageSrc": "/media/testimonio-valenzuela.jpg"
+            },
+            {
+              "quote": "Río Claro Maquinarias realizó un trabajo muy profesional en nuestro condominio Parque Pucón Oriente, con gran apoyo y capacidad de respuesta. Como empresa, los recomendamos 100%.",
+              "name": "César Cañete",
+              "role": "Administrador de Obra · Constructora Grupo Alerce. Servicio contratado: Movimiento de tierra masivo, condominio en Pucón.",
+              "imageSrc": "/media/testimonio-canete.jpg"
+            }
+          ]
+        },
+        {
+          "__component": "sections.cta-banner",
+          "anchor": "nivel",
+          "heading": "Llevemos tu obra al siguiente nivel con la precisión técnica que necesitas.",
+          "tone": "navy",
+          "cta": { "label": "Cotizar equipo", "href": "#cotizar", "variant": "primary" },
+          "secondaryCta": { "label": "Explorar servicios", "href": "/servicios", "variant": "secondary" }
+        }
+      ]
+    }
+  ]
+}

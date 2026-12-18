@@ -24,8 +24,10 @@ apps/web/.next/
 apps/web/.next-preview/
 apps/web/out/
 preview/
-preview_cpanel/
 preview_cpanel.zip
+preview_cpanel/admin/editor-config.php
+preview_cpanel/*.bak
+preview_cpanel/*.zip
 apps/web/public/site.json
 apps/web/public/admin/editor-config.php
 
